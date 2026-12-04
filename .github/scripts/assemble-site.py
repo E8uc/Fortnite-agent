@@ -273,13 +273,13 @@ def validate_search(site, release):
     source = read_json(site / "database/fortnite_assets_source.json")
     assets = read_json(site / "novasparx-runtime/asset-list/manifest.json")
     require(source.get("fortniteBuild") == release["fortniteBuild"], "Tracked search source build does not match data release")
-    require(source.get("entries") == release["assetCount"] and source.get("sha256") == assets.get("sha256"),
-            "Tracked search source does not match release asset list")
-    require(sha256(site / "database/fortnite_assets.gz") == source["sha256"], "Tracked search source SHA-256 mismatch")
+    # The search list may be newer than the pinned browser data, but it has to
+    # agree with its own source record and index.
+    require(sha256(site / "database/fortnite_assets.gz") == source.get("sha256"), "Tracked search source SHA-256 mismatch")
     require(manifest.get("fortniteVersion") == version and index.get("fortniteVersion") == version,
             "Tracked search database build does not match data release")
-    require(manifest.get("counts", {}).get("all") == release["assetCount"] and
-            index.get("scopes", {}).get("all", {}).get("count") == release["assetCount"],
+    require(manifest.get("counts", {}).get("all") == source.get("entries") and
+            index.get("scopes", {}).get("all", {}).get("count") == source.get("entries"),
             "Tracked search database count does not match data release")
 
 
