@@ -1655,12 +1655,20 @@ async function handleNovaEdgeDilly(
     return json(request, env, { error: "Export service is unreachable." }, 502);
   }
 
+  // Never let an upstream HTML or SVG body render on the Worker's own origin.
+  const upstreamType =
+    response.headers.get("content-type") || "";
+
   const headers =
     baseCorsHeaders(
       request,
       env,
-      response.headers.get("content-type") || "application/octet-stream"
+      /^(?:application\/json|image\/(?:png|jpeg|webp))\b/i.test(upstreamType)
+        ? upstreamType
+        : "application/octet-stream"
     );
+
+  headers["Content-Security-Policy"] = "default-src 'none'; sandbox";
 
   headers["Cache-Control"] =
     response.ok ? "public, max-age=300" : "no-store";

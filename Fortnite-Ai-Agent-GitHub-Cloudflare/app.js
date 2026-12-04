@@ -5616,7 +5616,7 @@
 
   dbWorker =
     new Worker(
-      "/Fortnite-agent/database-worker.js?v=10"
+      "/Fortnite-agent/database-worker.js?v=11"
     );
     dbWorker.addEventListener(
       "message",

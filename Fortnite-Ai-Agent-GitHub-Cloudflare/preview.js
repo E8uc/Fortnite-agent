@@ -5740,8 +5740,8 @@
 
         setStatus(
           ui.status,
-          "Listen unavailable: " +
-          error.message
+          window.FNAAErrors?.text("SM", error) ||
+          "Listen unavailable."
         );
 
         return {
@@ -5755,10 +5755,10 @@
       }
 
       if (["NOVASPARX_TEXTURE_FAILED", "NOVASPARX_MESH_FAILED"].includes(error?.code)) {
-        if (options.mode === "model") return showModelUnavailable(ui, error.message);
+        if (options.mode === "model") return showModelUnavailable(ui, window.FNAAErrors?.text("MD", error) || error.message);
         ui.image.hidden = true;
         ui.image.removeAttribute("src");
-        setStatus(ui.status, "View Image unavailable: " + error.message);
+        setStatus(ui.status, window.FNAAErrors?.text("IM", error) || "View Image unavailable.");
         return { state: "error", kind: "texture", error: error.message };
       }
 

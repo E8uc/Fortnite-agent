@@ -355,7 +355,7 @@
       content.innerHTML = `
         <div class="tool-section">
           <div class="tool-empty">
-            ${escapeHtml(error?.message || String(error))}
+            ${escapeHtml(window.FNAAErrors?.text("TL", error) || "Something went wrong.")}
           </div>
         </div>`;
     }
@@ -399,6 +399,13 @@
             class="tool-button primary"
             type="button"
           >${escapeHtml(t("search", "Search"))}</button>
+          <button
+            id="assetFilterToggle"
+            class="asset-filter-toggle"
+            type="button"
+            aria-label="Filters"
+            aria-expanded="false"
+          >⚙</button>
         </div>
 
         <div class="asset-search-options" role="group" aria-label="Path format">
@@ -441,9 +448,26 @@
       content.querySelector("#assetSearch");
 
     const filters = routeFilters();
+    const filterToggle =
+      content.querySelector("#assetFilterToggle");
+    let draft = copyFilters(filters);
     let latestRun = 0;
 
-    paintFilters(filterRoot, filters);
+    const showPanel = (open) => {
+      // Closing without Apply throws the draft away.
+      draft = copyFilters(filters);
+      paintFilters(filterRoot, draft);
+      filterRoot.hidden = !open;
+      filterToggle.setAttribute("aria-expanded", String(open));
+    };
+
+    const markToggle = () => {
+      filterToggle.classList.toggle("has-filters", hasFilters(filters));
+    };
+
+    filterToggle.addEventListener("click", () => showPanel(filterRoot.hidden));
+    showPanel(false);
+    markToggle();
 
     const initialQuery =
       new URL(location.href)
@@ -551,37 +575,49 @@
 
         results.className = "tool-empty";
         results.textContent =
-          error?.message ||
+          window.FNAAErrors?.text("SR", error) ||
           "Search failed.";
       } finally {
         // database-worker.js aborts stale searches. latestRun prevents stale UI.
       }
     };
 
-    // Filters apply on Search/Enter only, which keeps shard downloads down on phones.
     filterRoot.addEventListener(
       "click",
       (event) => {
         const button =
-          event.target.closest("[data-filter]");
+          event.target.closest("button");
 
         if (!button) return;
 
-        const { filter, value } = button.dataset;
-
-        if (filter === "latest") {
-          filters.latest = !filters.latest;
-        } else if (filter === "advanced") {
-          filters.advanced = filters.advanced.includes(value)
-            ? filters.advanced.filter((key) => key !== value)
-            : [...filters.advanced, value];
-          filters.type = "all";
-        } else {
-          filters[filter] = value;
-          if (filter === "type") filters.advanced = [];
+        if (button.dataset.action === "apply") {
+          Object.assign(filters, copyFilters(draft));
+          saveFilters(filters);
+          showPanel(false);
+          markToggle();
+          if (input.value.trim()) run();
+          return;
         }
 
-        paintFilters(filterRoot, filters);
+        if (button.dataset.action === "reset") {
+          draft = copyFilters();
+        } else {
+          const { filter, value } = button.dataset;
+
+          if (filter === "latest") {
+            draft.latest = !draft.latest;
+          } else if (filter === "advanced") {
+            draft.advanced = draft.advanced.includes(value)
+              ? draft.advanced.filter((key) => key !== value)
+              : [...draft.advanced, value];
+            draft.type = "all";
+          } else {
+            draft[filter] = value;
+            if (filter === "type") draft.advanced = [];
+          }
+        }
+
+        paintFilters(filterRoot, draft);
       }
     );
 
@@ -2083,6 +2119,12 @@
               <span>${escapeHtml(match)}</span>
               <span>${escapeHtml(source)}</span>
             </div>
+
+            <div class="asset-place-tags">
+              ${(window.FNAAAssetFilters?.tags(rawPath) || [])
+                .map((tag) => `<span>${escapeHtml(tag)}</span>`)
+                .join("")}
+            </div>
           </div>
         </div>
 
@@ -2759,7 +2801,7 @@
       panel.innerHTML = `
         <div class="tool-empty">
           ${escapeHtml(
-            error?.message ||
+            window.FNAAErrors?.text("PV", error) ||
             "Preview failed."
           )}
         </div>`;
@@ -2924,7 +2966,7 @@
       panel.innerHTML = `
         <div class="tool-empty">
           ${escapeHtml(
-            error?.message ||
+            window.FNAAErrors?.text("UE", error) ||
             "UEFN export failed."
           )}
         </div>`;
@@ -3238,7 +3280,7 @@
       panel.innerHTML = `
         <div class="tool-empty">
           ${escapeHtml(
-            error?.message ||
+            window.FNAAErrors?.text("DL", error) ||
             "Downloads are unavailable."
           )}
         </div>`;
@@ -3328,7 +3370,7 @@
       panel.innerHTML = `
         <div class="tool-empty">
           ${escapeHtml(
-            error?.message ||
+            window.FNAAErrors?.text("JS", error) ||
             "JSON unavailable."
           )}
         </div>`;
@@ -3566,7 +3608,7 @@
       panel.innerHTML = `
         <div class="tool-empty">
           ${escapeHtml(
-            error?.message ||
+            window.FNAAErrors?.text("RF", error) ||
             "References unavailable."
           )}
         </div>`;
@@ -3746,7 +3788,7 @@
     const { TYPES, MODES, ADVANCED } = window.FNAAAssetFilters;
 
     return `
-      <div class="asset-filters">
+      <div class="asset-filters" hidden>
         <div class="tool-note">Type</div>
         ${filterRow("type", TYPES, "Type")}
         <div class="tool-note">Mode</div>
@@ -3756,6 +3798,10 @@
           ${filterRow("advanced", ADVANCED, "Advanced")}
           ${filterRow("latest", [["new", "New only"]], "New assets")}
         </details>
+        <div class="asset-filter-actions">
+          <button class="tool-button" type="button" data-action="reset">Reset</button>
+          <button class="tool-button primary" type="button" data-action="apply">Apply</button>
+        </div>
       </div>`;
   }
 
@@ -3780,21 +3826,48 @@
     }
   }
 
+  const FILTER_STORE = "fnaa.assetFilters";
+
+  function copyFilters(value) {
+    return {
+      ...window.FNAAAssetFilters.normalize(value),
+      latest: value?.latest === true
+    };
+  }
+
+  function hasFilters(filters) {
+    return filters.type !== "all" || filters.mode !== "all" ||
+      filters.advanced.length > 0 || filters.latest;
+  }
+
+  function saveFilters(filters) {
+    try {
+      sessionStorage.setItem(FILTER_STORE, JSON.stringify(filters));
+    } catch {}
+  }
+
+  // A shared link wins; otherwise keep what was applied earlier in this tab.
   function routeFilters() {
     const params = new URL(location.href).searchParams;
     // Old links used ?scope=sm|m|new.
     const scope = params.get("scope");
 
-    return {
-      ...window.FNAAAssetFilters.normalize({
+    if (["type", "mode", "adv", "scope"].some((key) => params.has(key))) {
+      return copyFilters({
         type: scope === "m" ? "material" : params.get("type"),
         mode: params.get("mode"),
         advanced: scope === "sm"
           ? ["staticmesh"]
-          : (params.get("adv") || "").split(",")
-      }),
-      latest: scope === "new"
-    };
+          : (params.get("adv") || "").split(","),
+        latest: scope === "new"
+      });
+    }
+
+    try {
+      return copyFilters(JSON.parse(sessionStorage.getItem(FILTER_STORE)));
+    } catch {
+      return copyFilters();
+    }
   }
 
   function updateManualSearchRoute(
@@ -5518,7 +5591,7 @@
 
       setResult(
         result,
-        error?.message ||
+        window.FNAAErrors?.text("CV", error) ||
         "Converter failed.",
         "error"
       );
@@ -7407,7 +7480,7 @@
         cosmeticShown = 0;
 
         status.textContent =
-          error?.message ||
+          window.FNAAErrors?.text("CM", error) ||
           "Cosmetic search failed.";
 
         content.querySelector(

@@ -1,4 +1,4 @@
-importScripts("asset-diagnosis.js?v=125", "asset-filters.js?v=1");
+importScripts("asset-diagnosis.js?v=125", "asset-filters.js?v=2");
 
 let manifestCache = null;
 let manifestCacheAt = 0;
