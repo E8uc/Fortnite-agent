@@ -5616,7 +5616,7 @@
 
   dbWorker =
     new Worker(
-      "/Fortnite-agent/database-worker.js?v=9"
+      "/Fortnite-agent/database-worker.js?v=11"
     );
     dbWorker.addEventListener(
       "message",
@@ -5718,7 +5718,8 @@
   function searchDatabase(
     scope,
     query,
-    signal = null
+    signal = null,
+    filters = null
   ) {
     const cleanQuery =
       String(
@@ -5863,6 +5864,7 @@
           type:
             "search",
           scope,
+          filters,
           query:
             cleanQuery,
           config:

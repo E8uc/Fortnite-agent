@@ -1,13 +1,13 @@
 {
-  "bytes": 12746380,
-  "entries": 1804101,
+  "bytes": 16426536,
+  "entries": 2060770,
   "fortniteBuild": "++Fortnite+Release-42.30-CL-58557680-Windows",
   "fortniteVersion": "42.30",
-  "newAssets": 20610,
-  "removedAssets": 7504,
+  "newAssets": 291815,
+  "removedAssets": 35146,
   "schema": "fnaa.asset-source.v1",
-  "sha256": "162cc264e8e0bf5ebb0a26e820c00db4ea7674c54a624b0e37321296bb038147",
-  "source": "NovaSparx",
-  "sourceManifest": "local-release:asset-list/manifest.json",
-  "updatedAt": "2026-10-01T15:22:47.766266+00:00"
+  "sha256": "60033e450f762f62bf24d1fe0eeee28a9a074eb19dfcf7d38b73c4eef49e40cf",
+  "source": "manual-upload",
+  "sourceManifest": "database/fortnite_assets.gz",
+  "updatedAt": "2026-12-04T20:47:26.086334+00:00"
 }

@@ -1614,6 +1614,71 @@ async function handleNovaEdgeBootstrap(
   );
 }
 
+// Browser-facing pass-through for the two Dilly endpoints the site needs.
+async function handleNovaEdgeDilly(
+  request,
+  env,
+  url
+) {
+  if (!isAllowedNovaEdgeOrigin(request, env)) {
+    return json(request, env, { error: "Origin not allowed." }, 403);
+  }
+
+  const wantsAes =
+    url.pathname === "/nova-edge/aes";
+
+  const upstream =
+    new URL(wantsAes ? NOVASPARX_EDGE_AES_URL : DILLY_EXPORT_BASE);
+
+  if (!wantsAes) {
+    for (const [key, value] of url.searchParams) {
+      if (/^(?:path|raw|forceimage)$/i.test(key) && value.length <= MAX_ASSET_PATH) {
+        upstream.searchParams.append(key, value);
+      }
+    }
+
+    if (!upstream.search) {
+      return json(request, env, { error: "Missing asset path." }, 400);
+    }
+  }
+
+  let response;
+
+  try {
+    response =
+      await fetchWithTimeout(
+        upstream.toString(),
+        { headers: { Accept: "application/json,image/*;q=0.9,*/*;q=0.5" } },
+        20_000
+      );
+  } catch {
+    return json(request, env, { error: "Export service is unreachable." }, 502);
+  }
+
+  // Never let an upstream HTML or SVG body render on the Worker's own origin.
+  const upstreamType =
+    response.headers.get("content-type") || "";
+
+  const headers =
+    baseCorsHeaders(
+      request,
+      env,
+      /^(?:application\/json|image\/(?:png|jpeg|webp))\b/i.test(upstreamType)
+        ? upstreamType
+        : "application/octet-stream"
+    );
+
+  headers["Content-Security-Policy"] = "default-src 'none'; sandbox";
+
+  headers["Cache-Control"] =
+    response.ok ? "public, max-age=300" : "no-store";
+
+  return new Response(response.body, {
+    status: response.status,
+    headers
+  });
+}
+
 async function handleNovaEdgeManifest(
   request,
   env,
@@ -8966,6 +9031,17 @@ export default {
         env,
         url
       );
+    }
+
+    if (
+      request.method === "GET" &&
+      (url.pathname === "/nova-edge/aes" || url.pathname === "/nova-edge/export")
+    ) {
+      if (!allowByAssetLimit(request)) {
+        return assetRateLimitResponse(request, env);
+      }
+
+      return handleNovaEdgeDilly(request, env, url);
     }
 
     if (

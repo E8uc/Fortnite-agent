@@ -64,8 +64,10 @@
       RUNTIME_BASE
     ).href;
 
+  // The runtime calls this from inside its worker, where Dilly itself fails.
   const AES_API =
-    "https://export-service-new.dillyapis.com/v1/aes";
+    String(globalThis.FNAA_CONFIG?.apiEndpoint || "").replace(/\/+$/, "") +
+    "/nova-edge/aes";
 
   const MAX_SHARD_GZIP_BYTES =
     3 * 1024 * 1024;

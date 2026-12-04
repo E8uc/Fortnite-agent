@@ -2489,3 +2489,38 @@ html[dir="rtl"] .user-bubble{text-align:right}
     transition-duration:.001ms!important;
   }
 }
+
+.asset-filter-toggle{
+  flex:0 0 auto;
+  width:36px;
+  border:1px solid var(--line-strong);
+  border-radius:8px;
+  background:var(--panel);
+  color:var(--muted);
+  font-size:15px;
+}
+.asset-filter-toggle.has-filters{
+  color:var(--text);
+  background:var(--panel-3);
+}
+.asset-filters{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px;
+  margin:0 0 10px;
+}
+.asset-filters[hidden]{display:none}
+.asset-filters .tool-subtabs{flex-wrap:wrap}
+.asset-filter-actions{
+  display:flex;
+  gap:8px;
+  justify-content:flex-end;
+}
+.asset-place-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 8px;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:10px;
+}

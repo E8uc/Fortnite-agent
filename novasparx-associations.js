@@ -2,7 +2,9 @@
   "use strict";
 
   const EXPORT_BASE =
-    "https://export-service-new.dillyapis.com/v1/export";
+    globalThis.FNAA_CONFIG?.apiEndpoint
+      ? `${globalThis.FNAA_CONFIG.apiEndpoint.replace(/\/+$/, "")}/nova-edge/export`
+      : "https://export-service-new.dillyapis.com/v1/export";
 
   const cache = new Map();
   const CACHE_LIMIT = 18;
