@@ -21,8 +21,11 @@
     ""
   ).trim().replace(/\/+$/, "");
 
+  // Dilly does not answer browser requests reliably, so go through our Worker.
   const EXPORT_BASE =
-    "https://export-service-new.dillyapis.com/v1/export";
+    API_ENDPOINT
+      ? `${API_ENDPOINT}/nova-edge/export`
+      : "https://export-service-new.dillyapis.com/v1/export";
 
   const FORTNITE_API =
     "https://fortnite-api.com/v2/cosmetics/br";
@@ -410,31 +413,7 @@
           </label>
         </div>
 
-        <div class="tool-subtabs asset-scope-tabs" role="tablist">
-          <button
-            class="tool-subtab active"
-            data-scope="all"
-            type="button"
-          >All</button>
-
-          <button
-            class="tool-subtab"
-            data-scope="sm"
-            type="button"
-          >SM_</button>
-
-          <button
-            class="tool-subtab"
-            data-scope="m"
-            type="button"
-          >MI_ / M_</button>
-
-          <button
-            class="tool-subtab"
-            data-scope="new"
-            type="button"
-          >New</button>
-        </div>
+        ${filterMarkup()}
 
         <div
           id="assetResults"
@@ -455,21 +434,16 @@
     const classToggle =
       content.querySelector("#assetAddClass");
 
-    const scopeRoot =
-      content.querySelector(".asset-scope-tabs");
+    const filterRoot =
+      content.querySelector(".asset-filters");
 
     const searchButton =
       content.querySelector("#assetSearch");
 
-    let scope = routeScope() || "all";
+    const filters = routeFilters();
     let latestRun = 0;
 
-    for (const button of scopeRoot.querySelectorAll("[data-scope]")) {
-      button.classList.toggle(
-        "active",
-        button.dataset.scope === scope
-      );
-    }
+    paintFilters(filterRoot, filters);
 
     const initialQuery =
       new URL(location.href)
@@ -488,7 +462,7 @@
 
       updateManualSearchRoute(
         query,
-        scope
+        filters
       );
 
       if (!query) {
@@ -504,17 +478,15 @@
         startSearchingAnimation(results);
 
       try {
-        const effectiveScope =
-          smartSearchScope(
-            scope,
-            query
-          );
-
         const data =
           await window.FortniteAgent
             ?.searchDatabase?.(
-              effectiveScope,
-              query
+              filters.latest
+                ? "new"
+                : smartSearchScope("all", query),
+              query,
+              null,
+              window.FNAAAssetFilters.normalize(filters)
             );
 
         if (thisRun !== latestRun) {
@@ -586,27 +558,30 @@
       }
     };
 
-    scopeRoot.addEventListener(
+    // Filters apply on Search/Enter only, which keeps shard downloads down on phones.
+    filterRoot.addEventListener(
       "click",
       (event) => {
         const button =
-          event.target.closest("[data-scope]");
+          event.target.closest("[data-filter]");
 
         if (!button) return;
 
-        scope =
-          button.dataset.scope || "all";
+        const { filter, value } = button.dataset;
 
-        for (const item of scopeRoot.querySelectorAll("[data-scope]")) {
-          item.classList.toggle(
-            "active",
-            item === button
-          );
+        if (filter === "latest") {
+          filters.latest = !filters.latest;
+        } else if (filter === "advanced") {
+          filters.advanced = filters.advanced.includes(value)
+            ? filters.advanced.filter((key) => key !== value)
+            : [...filters.advanced, value];
+          filters.type = "all";
+        } else {
+          filters[filter] = value;
+          if (filter === "type") filters.advanced = [];
         }
 
-        // Scope and formatting choices are applied only after Search/Enter.
-        // This prevents several large shard requests while somebody is still
-        // typing on an iPhone.
+        paintFilters(filterRoot, filters);
       }
     );
 
@@ -3758,25 +3733,73 @@
     return "all";
   }
 
-  function routeScope() {
-    const value =
-      new URL(location.href)
-        .searchParams
-        .get("scope");
+  function filterRow(filter, options, label) {
+    const buttons = options
+      .map(([value, text]) =>
+        `<button class="tool-subtab" type="button" data-filter="${filter}" data-value="${value}" aria-pressed="false">${escapeHtml(text)}</button>`)
+      .join("");
 
-    return [
-      "all",
-      "sm",
-      "m",
-      "new"
-    ].includes(value)
-      ? value
-      : null;
+    return `<div class="tool-subtabs" role="group" aria-label="${label}">${buttons}</div>`;
+  }
+
+  function filterMarkup() {
+    const { TYPES, MODES, ADVANCED } = window.FNAAAssetFilters;
+
+    return `
+      <div class="asset-filters">
+        <div class="tool-note">Type</div>
+        ${filterRow("type", TYPES, "Type")}
+        <div class="tool-note">Mode</div>
+        ${filterRow("mode", MODES, "Mode")}
+        <details class="asset-advanced">
+          <summary class="tool-note">Advanced</summary>
+          ${filterRow("advanced", ADVANCED, "Advanced")}
+          ${filterRow("latest", [["new", "New only"]], "New assets")}
+        </details>
+      </div>`;
+  }
+
+  function paintFilters(root, filters) {
+    for (const button of root.querySelectorAll("[data-filter]")) {
+      const { filter, value } = button.dataset;
+      const active =
+        filter === "latest"
+          ? filters.latest
+          : filter === "advanced"
+            ? filters.advanced.includes(value)
+            : filter === "type"
+              ? !filters.advanced.length && filters.type === value
+              : filters[filter] === value;
+
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    }
+
+    if (filters.advanced.length || filters.latest) {
+      root.querySelector(".asset-advanced").open = true;
+    }
+  }
+
+  function routeFilters() {
+    const params = new URL(location.href).searchParams;
+    // Old links used ?scope=sm|m|new.
+    const scope = params.get("scope");
+
+    return {
+      ...window.FNAAAssetFilters.normalize({
+        type: scope === "m" ? "material" : params.get("type"),
+        mode: params.get("mode"),
+        advanced: scope === "sm"
+          ? ["staticmesh"]
+          : (params.get("adv") || "").split(",")
+      }),
+      latest: scope === "new"
+    };
   }
 
   function updateManualSearchRoute(
     query,
-    scope
+    filters
   ) {
     if (
       !window.FortniteAgent
@@ -3796,9 +3819,10 @@
       params.set("q", query);
     }
 
-    if (scope && scope !== "all") {
-      params.set("scope", scope);
-    }
+    if (filters.type !== "all") params.set("type", filters.type);
+    if (filters.mode !== "all") params.set("mode", filters.mode);
+    if (filters.advanced.length) params.set("adv", filters.advanced.join(","));
+    if (filters.latest) params.set("scope", "new");
 
     window.FortniteAgent.navigate(
       `${route}${params.size ? `?${params}` : ""}`,

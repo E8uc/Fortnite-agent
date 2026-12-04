@@ -1,4 +1,4 @@
-importScripts("asset-diagnosis.js?v=125");
+importScripts("asset-diagnosis.js?v=125", "asset-filters.js?v=1");
 
 let manifestCache = null;
 let manifestCacheAt = 0;
@@ -239,7 +239,8 @@ self.addEventListener(
           query,
           msg.config ||
             {},
-          controller.signal
+          controller.signal,
+          msg.filters
         );
 
       throwIfAborted(
@@ -297,7 +298,8 @@ async function search(
   scope,
   query,
   config,
-  signal = null
+  signal = null,
+  filters = null
 ) {
   throwIfAborted(
     signal
@@ -324,7 +326,7 @@ async function search(
   }
 
   const cacheKey =
-    `${cleanScope}|${tokens.join("\u001f")}`;
+    `${cleanScope}|${JSON.stringify(self.FNAAAssetFilters.normalize(filters))}|${tokens.join("\u001f")}`;
 
   const cached = resultCache.get(cacheKey);
 
@@ -540,7 +542,14 @@ async function search(
     cleanScope
   );
 
-  const allResults = ranked
+  const accepts =
+    self.FNAAAssetFilters.matcher(
+      filters
+    );
+
+  const allResults = (accepts
+    ? ranked.filter((item) => accepts(item.path))
+    : ranked)
     .slice(0, MAX_RESULT_SET)
     .map((item) => ({
       path: item.path,
