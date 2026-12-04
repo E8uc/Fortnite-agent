@@ -14,6 +14,10 @@ const DILLY_EXPORT_BASE =
 const NOVASPARX_EDGE_AES_URL =
   "https://export-service-new.dillyapis.com/v1/aes";
 
+// Free and keyless. Its mainKey / pakGuid / key fields are what the engine reads.
+const AES_FALLBACK_URL =
+  "https://fortnite-api.com/v2/aes";
+
 const NOVASPARX_EDGE_MANIFESTS_URL =
   "https://export-service-new.dillyapis.com/v1/manifests";
 
@@ -1509,8 +1513,7 @@ async function handleNovaEdgeBootstrap(
     manifestResult
   ] =
     await Promise.allSettled([
-      fetchNovaEdgeJson(
-        NOVASPARX_EDGE_AES_URL,
+      fetchAesMetadata(
         request.signal
       ),
       fetchNovaEdgeJson(
@@ -1557,10 +1560,12 @@ async function handleNovaEdgeBootstrap(
         ok:
           aesOk,
         source:
-          "dilly",
+          aesOk
+            ? aesResult.value.source
+            : null,
         data:
           aesOk
-            ? aesResult.value
+            ? aesResult.value.data
             : null,
         error:
           aesOk
@@ -1614,6 +1619,14 @@ async function handleNovaEdgeBootstrap(
   );
 }
 
+async function fetchAesMetadata(signal) {
+  try {
+    return { source: "dilly", data: await fetchNovaEdgeJson(NOVASPARX_EDGE_AES_URL, signal) };
+  } catch {
+    return { source: "fortnite-api", data: await fetchNovaEdgeJson(AES_FALLBACK_URL, signal) };
+  }
+}
+
 // Browser-facing pass-through for the two Dilly endpoints the site needs.
 async function handleNovaEdgeDilly(
   request,
@@ -1627,10 +1640,19 @@ async function handleNovaEdgeDilly(
   const wantsAes =
     url.pathname === "/nova-edge/aes";
 
-  const upstream =
-    new URL(wantsAes ? NOVASPARX_EDGE_AES_URL : DILLY_EXPORT_BASE);
+  if (wantsAes) {
+    try {
+      const { data } = await fetchAesMetadata(request.signal);
+      return json(request, env, data, 200, { "Cache-Control": "public, max-age=300" });
+    } catch {
+      return json(request, env, { error: "No key service is reachable." }, 502);
+    }
+  }
 
-  if (!wantsAes) {
+  const upstream =
+    new URL(DILLY_EXPORT_BASE);
+
+  {
     for (const [key, value] of url.searchParams) {
       if (/^(?:path|raw|forceimage)$/i.test(key) && value.length <= MAX_ASSET_PATH) {
         upstream.searchParams.append(key, value);
@@ -1642,15 +1664,32 @@ async function handleNovaEdgeDilly(
     }
   }
 
+  const upstreamHeaders = {
+    Accept: "application/json,image/*;q=0.9,*/*;q=0.5",
+    // Workers send no User-Agent by default and some services refuse that.
+    "User-Agent": "FortniteAiAgent/1.0 (+https://e8uc.github.io/Fortnite-agent/)"
+  };
+
+  // The service has been seen with both parameter casings.
+  const attempts = [upstream];
+  {
+    const capitalised = new URL(upstream);
+    capitalised.search = "";
+    for (const [key, value] of upstream.searchParams) {
+      const name = { path: "Path", raw: "Raw", forceimage: "ForceImage" }[key.toLowerCase()];
+      capitalised.searchParams.append(name, value);
+    }
+    if (capitalised.search !== upstream.search) attempts.push(capitalised);
+  }
+
   let response;
 
   try {
-    response =
-      await fetchWithTimeout(
-        upstream.toString(),
-        { headers: { Accept: "application/json,image/*;q=0.9,*/*;q=0.5" } },
-        20_000
-      );
+    for (const target of attempts) {
+      response =
+        await fetchWithTimeout(target.toString(), { headers: upstreamHeaders }, 10_000);
+      if (response.ok) break;
+    }
   } catch {
     return json(request, env, { error: "Export service is unreachable." }, 502);
   }

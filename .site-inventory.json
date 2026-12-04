@@ -91,8 +91,8 @@
     },
     {
       "path": "cloudflare-worker/worker.js",
-      "bytes": 158371,
-      "sha256": "a8789d032dc4ef48c9c9798a584e936e474b24073c45a2c6849941f30da007fc"
+      "bytes": 159745,
+      "sha256": "54a4fe072a6c5a0bbd792c274f6ea6566a2f48c064fafd9dd060da3c6f956c1e"
     },
     {
       "path": "cloudflare-worker/wrangler.jsonc",
@@ -20576,8 +20576,8 @@
     },
     {
       "path": "error-codes.js",
-      "bytes": 2034,
-      "sha256": "4e56d4208a5a01b61d9738805d8dbf6e748d03b89ae556e40c6bc1b5ef920147"
+      "bytes": 2037,
+      "sha256": "eaa64800c1f07f3fa533d4087853a62b55652fa31fbd70ee1728401e1c1f77ef"
     },
     {
       "path": "fnaa-v101.css",
@@ -20597,7 +20597,7 @@
     {
       "path": "index.html",
       "bytes": 16184,
-      "sha256": "0e994d3a6e0b77d4d2a6627b67c2b0d64061d85e6041513017d12dccd14f4815"
+      "sha256": "856bc7349a9213d2c128a4a86259a236f01f3912163c61a0ed1e27617b1a3a09"
     },
     {
       "path": "novasparx-associations.js",
@@ -24926,8 +24926,8 @@
     },
     {
       "path": "tools.js",
-      "bytes": 167591,
-      "sha256": "7e8938900c6b5f2a082a50b08e55520314d5d2aa65edd9e970f67a4bbf859eae"
+      "bytes": 168081,
+      "sha256": "3e63d0219be816bb16531f66b2ed03d5ba74a234ebf369a709bb423079097c3a"
     }
   ]
 }
