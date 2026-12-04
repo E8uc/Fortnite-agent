@@ -1642,15 +1642,32 @@ async function handleNovaEdgeDilly(
     }
   }
 
+  const upstreamHeaders = {
+    Accept: "application/json,image/*;q=0.9,*/*;q=0.5",
+    // Workers send no User-Agent by default and some services refuse that.
+    "User-Agent": "FortniteAiAgent/1.0 (+https://e8uc.github.io/Fortnite-agent/)"
+  };
+
+  // The service has been seen with both parameter casings.
+  const attempts = [upstream];
+  if (!wantsAes) {
+    const capitalised = new URL(upstream);
+    capitalised.search = "";
+    for (const [key, value] of upstream.searchParams) {
+      const name = { path: "Path", raw: "Raw", forceimage: "ForceImage" }[key.toLowerCase()];
+      capitalised.searchParams.append(name, value);
+    }
+    if (capitalised.search !== upstream.search) attempts.push(capitalised);
+  }
+
   let response;
 
   try {
-    response =
-      await fetchWithTimeout(
-        upstream.toString(),
-        { headers: { Accept: "application/json,image/*;q=0.9,*/*;q=0.5" } },
-        20_000
-      );
+    for (const target of attempts) {
+      response =
+        await fetchWithTimeout(target.toString(), { headers: upstreamHeaders }, 10_000);
+      if (response.ok) break;
+    }
   } catch {
     return json(request, env, { error: "Export service is unreachable." }, 502);
   }

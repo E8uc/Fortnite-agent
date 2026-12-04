@@ -33,7 +33,7 @@
   function record(area, error) {
     const message = String(error?.message || error || "Unknown error").split("\n")[0].slice(0, 300);
     const at = where(error);
-    const code = `${area}-${hash(`${at?.file}:${at?.line}:${message.replace(/\d+/g, "#")}`)}`;
+    const code = `${area}-${hash(`${at?.file}:${at?.line}:${message.replace(/\d{4,}/g, "#")}`)}`;
     const entry = { code, file: at?.file || "unknown", line: at?.line || 0, message, time: new Date().toISOString() };
 
     try {

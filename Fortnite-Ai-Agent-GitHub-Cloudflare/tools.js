@@ -944,6 +944,15 @@
     return request;
   }
 
+  // The JSON service can be down. An SM_ name is still good enough to offer the
+  // viewer, because the engine checks the real class before drawing anything.
+  function trustedType(card, classification) {
+    if (["typed-path", "export-json", "inspection"].includes(classification.source)) return true;
+
+    const name = String(card.dataset.assetPath || "").split("/").pop();
+    return classification.source === "path-fallback" && /^SM_/i.test(name);
+  }
+
   function setAssetTags(
     card,
     classification
@@ -1089,7 +1098,7 @@
             "Hide"
           );
       } else if (kind === "staticmesh" && typeof window.NovaSparxTextureRuntime?.resolveMeshImage === "function" &&
-          ["typed-path", "export-json", "inspection"].includes(classification.source)) {
+          trustedType(card, classification)) {
         previewButton.disabled = false;
         previewButton.dataset.closedLabel = t("viewImage", "View Image");
         previewButton.dataset.openLabel = t("hideImage", "Hide Image");
@@ -1182,7 +1191,7 @@
     const modelButton = card.querySelector('[data-asset-action="model"]');
     if (modelButton) {
       const supported = kind === "staticmesh" &&
-        ["typed-path", "export-json", "inspection"].includes(classification.source) &&
+        trustedType(card, classification) &&
         typeof window.NovaSparxTextureRuntime?.resolveMeshImage === "function" &&
         typeof window.NovaSparxRenderer?.mount === "function";
       modelButton.hidden = !supported;
@@ -2117,7 +2126,9 @@
 
             <div class="asset-result-tags" data-asset-tags>
               <span>${escapeHtml(match)}</span>
-              <span>${escapeHtml(source)}</span>
+              ${(fallbackAssetClassification(rawPath).tags || [source])
+                .map((tag) => `<span>${escapeHtml(tag)}</span>`)
+                .join("")}
             </div>
 
             <div class="asset-place-tags">
