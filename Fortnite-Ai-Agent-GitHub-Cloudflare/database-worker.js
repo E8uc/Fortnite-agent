@@ -1,4 +1,4 @@
-importScripts("asset-diagnosis.js?v=125", "asset-filters.js?v=2");
+importScripts("asset-diagnosis.js?v=126", "asset-filters.js?v=2");
 
 let manifestCache = null;
 let manifestCacheAt = 0;
@@ -345,16 +345,23 @@ async function search(
     signal
   );
 
-  const scopeManifest =
-    manifest?.scopes?.[cleanScope] || null;
+  // "skin" looks for one outfit's meshes. They are filed under their F_, M_ or
+  // SK_ prefix, so the outfit name alone would never reach those shards.
+  const skinOnly =
+    cleanScope === "skin";
 
-  const shardKeys = [
-    ...new Set(
-      tokens
-        .map(shardKey)
-        .filter(Boolean)
-    )
-  ].slice(0, MAX_QUERY_SHARDS);
+  const scopeManifest =
+    manifest?.scopes?.[skinOnly ? "all" : cleanScope] || null;
+
+  const shardKeys = skinOnly
+    ? ["fm", "mm", "sk"]
+    : [
+        ...new Set(
+          tokens
+            .map(shardKey)
+            .filter(Boolean)
+        )
+      ].slice(0, MAX_QUERY_SHARDS);
 
   const primaryKey =
     shardKeys[0] || "__";
@@ -377,6 +384,8 @@ async function search(
         throwIfAborted(
           signal
         );
+
+        if (skinOnly && !line.toLowerCase().includes(tokens[0])) continue;
 
         if (
           candidateSet.size >=
@@ -434,6 +443,7 @@ async function search(
   // This keeps SM/material/new searches broad while protecting iPhone/WebKit
   // from the huge "all" index.
   if (
+    !skinOnly &&
     !candidatesCapped &&
     candidateSet.size < 24
   ) {
@@ -880,7 +890,8 @@ function normalizeScope(scope) {
     "sm",
     "m",
     "meshes",
-    "new"
+    "new",
+    "skin"
   ].includes(scope)
     ? scope
     : "all";
