@@ -977,11 +977,17 @@
 
   // The JSON service can be down. An SM_ name is still good enough to offer the
   // viewer, because the engine checks the real class before drawing anything.
+  // The viewer draws both; skins show in their bind pose.
+  function isMeshKind(kind) {
+    return kind === "staticmesh" || kind === "skeletalmesh";
+  }
+
   function trustedType(card, classification) {
     if (["typed-path", "export-json", "inspection"].includes(classification.source)) return true;
 
     const name = String(card.dataset.assetPath || "").split("/").pop();
-    return classification.source === "path-fallback" && /^SM_/i.test(name);
+    return classification.source === "path-fallback" && /^(?:SM|SK|SKM)_/i.test(name) &&
+      !/_(?:Skeleton|PhysicsAsset|Physics|AnimBP)\b/i.test(name);
   }
 
   function setAssetTags(
@@ -1137,7 +1143,7 @@
             "hide",
             "Hide"
           );
-      } else if (kind === "staticmesh" && typeof window.NovaSparxTextureRuntime?.resolveMeshImage === "function" &&
+      } else if (isMeshKind(kind) && typeof window.NovaSparxTextureRuntime?.resolveMeshImage === "function" &&
           trustedType(card, classification)) {
         previewButton.disabled = false;
         previewButton.dataset.closedLabel = t("viewImage", "View Image");
@@ -1230,7 +1236,7 @@
 
     const modelButton = card.querySelector('[data-asset-action="model"]');
     if (modelButton) {
-      const supported = kind === "staticmesh" &&
+      const supported = isMeshKind(kind) &&
         trustedType(card, classification) &&
         typeof window.NovaSparxTextureRuntime?.resolveMeshImage === "function" &&
         typeof window.NovaSparxRenderer?.mount === "function";
@@ -1248,7 +1254,7 @@
 
     if (exportButton) {
       // The Mesh viewer occupies the existing UEFN action's place.
-      exportButton.hidden = kind === "staticmesh";
+      exportButton.hidden = isMeshKind(kind);
       const exporterSupports =
         Boolean(
           window.NovaSparxExporter
@@ -2274,7 +2280,7 @@
           button.dataset.assetAction;
 
         window.FortnitePreview?.releaseMeshPreview?.(
-          card.dataset.assetKind === "staticmesh" && ["preview", "model"].includes(action) ? path : ""
+          isMeshKind(card.dataset.assetKind) && ["preview", "model"].includes(action) ? path : ""
         );
 
         window.NovaSparxBrowserGuard
@@ -2532,7 +2538,7 @@
         ?.release?.(
           card.dataset.assetPath ||
           "",
-          { preserveMesh: card.dataset.assetKind === "staticmesh" && ["preview", "model"].includes(action) }
+          { preserveMesh: isMeshKind(card.dataset.assetKind) && ["preview", "model"].includes(action) }
         );
     }
 
