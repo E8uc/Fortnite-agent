@@ -2492,16 +2492,26 @@ html[dir="rtl"] .user-bubble{text-align:right}
 
 .asset-filter-toggle{
   flex:0 0 auto;
-  width:36px;
+  width:46px;
+  display:grid;
+  place-items:center;
   border:1px solid var(--line-strong);
-  border-radius:8px;
+  border-radius:4px;
   background:var(--panel);
-  color:var(--muted);
-  font-size:15px;
+  color:var(--link);
+}
+.asset-filter-toggle[aria-expanded="true"]{
+  border-color:var(--link);
 }
 .asset-filter-toggle.has-filters{
-  color:var(--text);
-  background:var(--panel-3);
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--accent-text);
+}
+html[data-theme] .asset-filters .tool-subtab.active{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--accent-text);
 }
 .asset-filters{
   border:1px solid var(--line);
@@ -2524,3 +2534,10 @@ html[dir="rtl"] .user-bubble{text-align:right}
   color:var(--muted);
   font-size:10px;
 }
+html[data-theme] .asset-result-tags span[data-tag-filter],
+.asset-place-tags [data-tag-filter]{
+  cursor:pointer;
+  color:var(--link);
+}
+html[data-theme] .asset-result-tags span[data-tag-filter]{border-color:currentColor}
+.asset-place-tags [data-tag-filter]{text-decoration:underline}
