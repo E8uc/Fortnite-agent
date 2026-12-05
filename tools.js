@@ -405,7 +405,7 @@
             type="button"
             aria-label="Filters"
             aria-expanded="false"
-          >⚙</button>
+          ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h10M20 18h0"/><circle cx="16" cy="6" r="2.5"/><circle cx="10" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/></svg></button>
         </div>
 
         <div class="asset-search-options" role="group" aria-label="Path format">
@@ -478,7 +478,17 @@
       input.value = initialQuery;
     }
 
+    const applyFilters = (next) => {
+      Object.assign(filters, copyFilters(next));
+      saveFilters(filters);
+      showPanel(false);
+      markToggle();
+    };
+
     const run = async () => {
+      // Searching with the panel still open uses what is picked in it.
+      if (!filterRoot.hidden) applyFilters(draft);
+
       const query =
         input.value.trim();
 
@@ -491,8 +501,9 @@
 
       if (!query) {
         results.className = "tool-empty";
-        results.textContent =
-          "Type something to search.";
+        results.textContent = hasFilters(filters)
+          ? `Filters: ${filterSummary(filters)}. Type something to search.`
+          : "Type something to search.";
         return;
       }
 
@@ -526,8 +537,9 @@
             : [];
 
         if (!rows.length) {
-          results.textContent =
-            "E8 Found: 0 results.";
+          results.textContent = hasFilters(filters)
+            ? `E8 Found: 0 results · ${filterSummary(filters)}.`
+            : "E8 Found: 0 results.";
           return;
         }
 
@@ -567,6 +579,10 @@
         meta.textContent =
           `E8 Found: ${data.total ?? rows.length} result${(data.total ?? rows.length) === 1 ? "" : "s"} · ${data.source || "database"}`;
 
+        if (hasFilters(filters)) {
+          meta.textContent += ` · ${filterSummary(filters)}`;
+        }
+
         results.prepend(meta);
       } catch (error) {
         if (thisRun !== latestRun) return;
@@ -591,11 +607,8 @@
         if (!button) return;
 
         if (button.dataset.action === "apply") {
-          Object.assign(filters, copyFilters(draft));
-          saveFilters(filters);
-          showPanel(false);
-          markToggle();
-          if (input.value.trim()) run();
+          applyFilters(draft);
+          run();
           return;
         }
 
@@ -636,6 +649,24 @@
       "click",
       run
     );
+
+    // Tapping a tag filters by it; tapping it again lifts that filter.
+    const useTag = (event) => {
+      const tag = event.target.closest("[data-tag-filter]");
+      if (!tag) return;
+      if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") return;
+
+      event.preventDefault();
+      const [group, value] = tag.dataset.tagFilter.split(":");
+      const next = copyFilters(filters);
+      next[group] = next[group] === value ? "all" : value;
+      if (group === "type") next.advanced = [];
+      applyFilters(next);
+      run();
+    };
+
+    results.addEventListener("click", useTag);
+    results.addEventListener("keydown", useTag);
 
     // A restored route may refill the field, but the user still starts the
     // search explicitly with Search or Enter.
@@ -946,11 +977,17 @@
 
   // The JSON service can be down. An SM_ name is still good enough to offer the
   // viewer, because the engine checks the real class before drawing anything.
+  // The viewer draws both; skins show in their bind pose.
+  function isMeshKind(kind) {
+    return kind === "staticmesh" || kind === "skeletalmesh";
+  }
+
   function trustedType(card, classification) {
     if (["typed-path", "export-json", "inspection"].includes(classification.source)) return true;
 
     const name = String(card.dataset.assetPath || "").split("/").pop();
-    return classification.source === "path-fallback" && /^SM_/i.test(name);
+    return classification.source === "path-fallback" && /^(?:SM|SK|SKM)_/i.test(name) &&
+      !/_(?:Skeleton|PhysicsAsset|Physics|AnimBP)\b/i.test(name);
   }
 
   function setAssetTags(
@@ -999,6 +1036,15 @@
 
           span.textContent =
             value;
+
+          const filter =
+            TAG_FILTERS[value.toLowerCase()];
+
+          if (filter) {
+            span.dataset.tagFilter = filter;
+            span.setAttribute("role", "button");
+            span.tabIndex = 0;
+          }
 
           return span;
         }
@@ -1097,7 +1143,7 @@
             "hide",
             "Hide"
           );
-      } else if (kind === "staticmesh" && typeof window.NovaSparxTextureRuntime?.resolveMeshImage === "function" &&
+      } else if (isMeshKind(kind) && typeof window.NovaSparxTextureRuntime?.resolveMeshImage === "function" &&
           trustedType(card, classification)) {
         previewButton.disabled = false;
         previewButton.dataset.closedLabel = t("viewImage", "View Image");
@@ -1190,7 +1236,7 @@
 
     const modelButton = card.querySelector('[data-asset-action="model"]');
     if (modelButton) {
-      const supported = kind === "staticmesh" &&
+      const supported = isMeshKind(kind) &&
         trustedType(card, classification) &&
         typeof window.NovaSparxTextureRuntime?.resolveMeshImage === "function" &&
         typeof window.NovaSparxRenderer?.mount === "function";
@@ -1208,7 +1254,7 @@
 
     if (exportButton) {
       // The Mesh viewer occupies the existing UEFN action's place.
-      exportButton.hidden = kind === "staticmesh";
+      exportButton.hidden = isMeshKind(kind);
       const exporterSupports =
         Boolean(
           window.NovaSparxExporter
@@ -2127,13 +2173,13 @@
             <div class="asset-result-tags" data-asset-tags>
               <span>${escapeHtml(match)}</span>
               ${(fallbackAssetClassification(rawPath).tags || [source])
-                .map((tag) => `<span>${escapeHtml(tag)}</span>`)
+                .map(tagMarkup)
                 .join("")}
             </div>
 
             <div class="asset-place-tags">
               ${(window.FNAAAssetFilters?.tags(rawPath) || [])
-                .map((tag) => `<span>${escapeHtml(tag)}</span>`)
+                .map(tagMarkup)
                 .join("")}
             </div>
           </div>
@@ -2234,7 +2280,7 @@
           button.dataset.assetAction;
 
         window.FortnitePreview?.releaseMeshPreview?.(
-          card.dataset.assetKind === "staticmesh" && ["preview", "model"].includes(action) ? path : ""
+          isMeshKind(card.dataset.assetKind) && ["preview", "model"].includes(action) ? path : ""
         );
 
         window.NovaSparxBrowserGuard
@@ -2492,7 +2538,7 @@
         ?.release?.(
           card.dataset.assetPath ||
           "",
-          { preserveMesh: card.dataset.assetKind === "staticmesh" && ["preview", "model"].includes(action) }
+          { preserveMesh: isMeshKind(card.dataset.assetKind) && ["preview", "model"].includes(action) }
         );
     }
 
@@ -3849,6 +3895,45 @@
   function hasFilters(filters) {
     return filters.type !== "all" || filters.mode !== "all" ||
       filters.advanced.length > 0 || filters.latest;
+  }
+
+  function filterSummary(filters) {
+    const { TYPES, MODES, ADVANCED } = window.FNAAAssetFilters;
+    const label = (list, key) => list.find(([value]) => value === key)?.[1];
+
+    return [
+      ...(filters.advanced.length
+        ? filters.advanced.map((key) => label(ADVANCED, key))
+        : [filters.type !== "all" && label(TYPES, filters.type)]),
+      filters.mode !== "all" && label(MODES, filters.mode),
+      filters.latest && "New only"
+    ].filter(Boolean).join(", ");
+  }
+
+  const TAG_FILTERS = {
+    "static mesh": "type:mesh",
+    mesh: "type:mesh",
+    static: "type:mesh",
+    audio: "type:audio",
+    sound: "type:audio",
+    blueprint: "type:blueprint",
+    cosmetic: "type:cosmetic",
+    texture: "type:texture",
+    material: "type:material",
+    "material instance": "type:material",
+    item: "type:item",
+    "battle royale": "mode:br",
+    "save the world": "mode:stw",
+    lego: "mode:lego"
+  };
+
+  function tagMarkup(tag) {
+    const filter = TAG_FILTERS[String(tag).toLowerCase()];
+    const attributes = filter
+      ? ` data-tag-filter="${filter}" role="button" tabindex="0"`
+      : "";
+
+    return `<span${attributes}>${escapeHtml(tag)}</span>`;
   }
 
   function saveFilters(filters) {

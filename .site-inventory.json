@@ -1,7 +1,7 @@
 {
   "schema": "fnaa.site-inventory.v1",
   "fortniteBuild": "++Fortnite+Release-42.30-CL-58557680-Windows",
-  "runtimeSourceRevision": "ab8c7eaad4809a1613158487019c4990ee817218",
+  "runtimeSourceRevision": "32554ff623c8952de54c920e37b64f5d6875f6af",
   "dataManifestSha256": "004c91427f81e6cbbe35351d631d731d171e5c4ff33e27a27ae524c6c3c31f11",
   "files": [
     {
@@ -20546,8 +20546,8 @@
     },
     {
       "path": "diagnosis.browser.test.mjs",
-      "bytes": 18576,
-      "sha256": "492ad1ba195ea1c260e33339a072b841c09d4f004cfa4abd7adac9bd9c4fa358"
+      "bytes": 18607,
+      "sha256": "0594c51e8f418fb1c1290d957ac2dce39dacf7d62496d78f226425c73a8de69e"
     },
     {
       "path": "e8-chat-ui.css",
@@ -20597,7 +20597,7 @@
     {
       "path": "index.html",
       "bytes": 16184,
-      "sha256": "856bc7349a9213d2c128a4a86259a236f01f3912163c61a0ed1e27617b1a3a09"
+      "sha256": "789cb9e1b8aeddcec293846bb84506a34e9f2d1561c03e77531e4a6744fee545"
     },
     {
       "path": "novasparx-associations.js",
@@ -20690,14 +20690,14 @@
       "sha256": "f44b6d04b06c909d313f5a3e787a72507fe81227dd130436b0978efb68071f6e"
     },
     {
-      "path": "novasparx-runtime/_framework/CUE4Parse.3dn74nglq8.wasm",
-      "bytes": 2351897,
-      "sha256": "07f216cdaa48ee8074543c94e64c7eea0d38b740b5092f88b7f8ba3ac126aa31"
+      "path": "novasparx-runtime/_framework/CUE4Parse.BrowserProbe.3qmfo8wfsx.wasm",
+      "bytes": 145685,
+      "sha256": "35e73015f0b5df37e6fa1d4091afdd10c1b5b1dc8c90f50ddd9321daa4f1dd25"
     },
     {
-      "path": "novasparx-runtime/_framework/CUE4Parse.BrowserProbe.vz5pm1ldja.wasm",
-      "bytes": 140053,
-      "sha256": "650b1f6a8f5047538b42b3bde5792ebd728b2577ce6b8c9ed45ab24339dcccec"
+      "path": "novasparx-runtime/_framework/CUE4Parse.tldlrup21d.wasm",
+      "bytes": 2391321,
+      "sha256": "df843350a6ec63eee2127df38db6aa9d3273a029fc9ea6b5f4e34c0dcfeaab95"
     },
     {
       "path": "novasparx-runtime/_framework/CommunityToolkit.HighPerformance.e1df06fcqi.wasm",
@@ -20730,9 +20730,9 @@
       "sha256": "df38e45786a5500c8b3cfe27ba4e34176debe903e6237a98c893161b2b4dd7b5"
     },
     {
-      "path": "novasparx-runtime/_framework/Microsoft.CSharp.0wbw0c190t.wasm",
+      "path": "novasparx-runtime/_framework/Microsoft.CSharp.gp7rz6cslq.wasm",
       "bytes": 229653,
-      "sha256": "d0fb150b007d9412c59fa1486be75e2639cabacd0aadc1624bfc2402ae19c4aa"
+      "sha256": "3c057bbfb9bd056cd0418b79f223b5daa2fa539c503d6770bf5c72826c7b9005"
     },
     {
       "path": "novasparx-runtime/_framework/Newtonsoft.Json.7hkt11kmn2.wasm",
@@ -20755,119 +20755,114 @@
       "sha256": "a586c9154567796ad56819a3861a996713d0a9a3f6aa4198dfb906efeb5f2952"
     },
     {
-      "path": "novasparx-runtime/_framework/System.400l3mulw9.wasm",
-      "bytes": 4885,
-      "sha256": "bcf126d8aaa05eaaee1b09f3ef5f224a0983a01f089a0ee21f71733b9edbd118"
-    },
-    {
-      "path": "novasparx-runtime/_framework/System.Collections.Concurrent.ii7ijo0rlp.wasm",
+      "path": "novasparx-runtime/_framework/System.Collections.Concurrent.dew9m3sn8i.wasm",
       "bytes": 27925,
-      "sha256": "76f65240d87eb1f199aa131de596b9f9c83a25ed295b56153f87690624a4ba7a"
+      "sha256": "bbb1f7146f523fc08e9b1c29986cfeded13a0ce73c87e0c090bc7593dbd1d3a8"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Collections.Immutable.0oszh9277h.wasm",
+      "path": "novasparx-runtime/_framework/System.Collections.Immutable.lqzakmaxte.wasm",
       "bytes": 91413,
-      "sha256": "202f8699b5ce6422bfc437f13e49c63208d61c7c87d2e6047a3a8f3dd5709af4"
+      "sha256": "6d5fa467ded6ba9d4fff016beecf9a73aeec2b7bcd54a3fedcab9b9a6702d561"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Collections.NonGeneric.gmvdq96sk0.wasm",
+      "path": "novasparx-runtime/_framework/System.Collections.NonGeneric.1vxck3ylyv.wasm",
       "bytes": 14613,
-      "sha256": "585f41d65f009114597297688e52f02c39c94c1046a09c9d4de06c83db4f1724"
+      "sha256": "93e9cc34021f99b3f7aff789416877925ee8163cbf293bc79cd50fd7599fe4da"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Collections.Specialized.h8nd2pxbbq.wasm",
+      "path": "novasparx-runtime/_framework/System.Collections.Specialized.ol7rn2i26x.wasm",
       "bytes": 11541,
-      "sha256": "e1ccf706d7d8273368db01dbe83fd395dfed537d9cd960bf618751ab33c70b3a"
+      "sha256": "3cbefbcf653053db53d570f615fb9caf957220209af4fc3b10227bee95e0fadf"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Collections.jcip70lxwf.wasm",
+      "path": "novasparx-runtime/_framework/System.Collections.g1vuv2qpwt.wasm",
       "bytes": 51477,
-      "sha256": "2320c4f75305530661439face4d1361d1462eb4c39670d24684b7eb31eac54b0"
+      "sha256": "5c60ea2cab5e6e3a8ef61618ac9aad2592743c7dee536910f076768968d66b84"
     },
     {
-      "path": "novasparx-runtime/_framework/System.ComponentModel.Primitives.apfqw24zrs.wasm",
+      "path": "novasparx-runtime/_framework/System.ComponentModel.Primitives.748ba7rg40.wasm",
       "bytes": 12565,
-      "sha256": "02c6e9fb3583e761e87b65d98569bfb2f80f0f92e79ffa2d4e45dd3ec4ded5fd"
+      "sha256": "d77341e0e2f5cd2f0f8e56d00a9b57ad988cc1331f06f26bdbb99b4eb106cbb2"
     },
     {
-      "path": "novasparx-runtime/_framework/System.ComponentModel.TypeConverter.4648ovqhiw.wasm",
+      "path": "novasparx-runtime/_framework/System.ComponentModel.TypeConverter.amfkfoinoc.wasm",
       "bytes": 125717,
-      "sha256": "1c9bb2c9a93bf965790fcf5beab51f66a07d3959baf8665522d6e72eeb9601ff"
+      "sha256": "eec46223d10ee4d4abd5073015c4f2ee6258b594d179b93085c974d85ad6efdc"
     },
     {
-      "path": "novasparx-runtime/_framework/System.ComponentModel.s7fa23eokj.wasm",
+      "path": "novasparx-runtime/_framework/System.ComponentModel.kzt7pqcuga.wasm",
       "bytes": 4885,
-      "sha256": "7886bc3fd77afa4ecf23de60897255fee67e43f2a0e2fc64448d99d12f8358bd"
+      "sha256": "903413a5da1c5a67774d4aebc1bc4e1d5c834e1e915b9327e5166cf493dc7de8"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Console.x16f7lomw9.wasm",
+      "path": "novasparx-runtime/_framework/System.Console.j7kg71wvpk.wasm",
       "bytes": 15125,
-      "sha256": "9b589b5dd73de711ab7138328c3219a0b84cd73a60009d459b61075ae6aefe06"
+      "sha256": "b16ab13c7ad02864eaa2b7dfecd20e7aec91e0389ac9451544a8864349ef340c"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Data.Common.mf08v5cr3u.wasm",
+      "path": "novasparx-runtime/_framework/System.Data.Common.sdw31mjimp.wasm",
       "bytes": 474901,
-      "sha256": "32e715e3a21f6a5d3dfb0f33ecca6236088ee1caf3c3b5dd0169c1290d37d082"
+      "sha256": "50d080f59f87e70d9a050f82d69f35923488b11ff0c3c15b04b6040ed5e8fd9c"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Diagnostics.DiagnosticSource.2ovjov4w2t.wasm",
+      "path": "novasparx-runtime/_framework/System.Diagnostics.DiagnosticSource.7hvauvcbp5.wasm",
       "bytes": 19221,
-      "sha256": "eea476a1cb15577fbc459d7763298e69de5bf1ff92735b5956d7d7b81634d862"
+      "sha256": "2508cfeb46f942b0a1ded38e2ad7223fe43969ff7323867f9a1e27e69efe5015"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Diagnostics.TraceSource.xesom8rmcy.wasm",
+      "path": "novasparx-runtime/_framework/System.Diagnostics.TraceSource.7p235mifzk.wasm",
       "bytes": 16149,
-      "sha256": "27340183e38a1ea6d220739217f4bde2a79c3f82434afbf3b734f3116eac9a8f"
+      "sha256": "95b21b0a0eef035e819ea423792df06ae1e24387011ecc11d11538b7cc5036b9"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Drawing.Primitives.afpmoclusu.wasm",
+      "path": "novasparx-runtime/_framework/System.Drawing.Primitives.7zv7iin0j1.wasm",
       "bytes": 36629,
-      "sha256": "ca3dadc29eae4206a372a152868167d8d82c12049dc2f70df4461aabddac4319"
+      "sha256": "a3e7d3fbfc56a609211c57efadfcb0bd01deedd89801cc8d72ded3e5efbef3b0"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Drawing.c6tmp1gjc8.wasm",
+      "path": "novasparx-runtime/_framework/System.Drawing.n1ah0208hv.wasm",
       "bytes": 4885,
-      "sha256": "345a572e0093b32054f802bedbb413b10431c80a1a2e8fc70d587d451bc320be"
+      "sha256": "1b95a062742df97f30175b3d6e072f994928cdb3ba2177f2e2b1644b1df7276d"
     },
     {
-      "path": "novasparx-runtime/_framework/System.IO.Compression.Brotli.4d4ccg3qxd.wasm",
+      "path": "novasparx-runtime/_framework/System.IO.Compression.Brotli.9279fkakgl.wasm",
       "bytes": 5397,
-      "sha256": "181d0b30c9db52a17b7febf6dd26f9c46a9a57f20d389786a7531b2246d6412d"
+      "sha256": "016ba3d4d500e809657039ad1c50e3bd8247809a27ce0db17df0ef08b13b96e3"
     },
     {
-      "path": "novasparx-runtime/_framework/System.IO.Compression.c8ynsulcmy.wasm",
+      "path": "novasparx-runtime/_framework/System.IO.Compression.zvp009gdpy.wasm",
       "bytes": 32533,
-      "sha256": "0c316379fb3585257fd026bfffc0da82d21a2723cab335a976113d165078cf57"
+      "sha256": "0f87cb0c9977e35726f630b2fb6ab4741631da086e16e2e902d615d4b8303eaa"
     },
     {
-      "path": "novasparx-runtime/_framework/System.IO.Pipelines.7354bful93.wasm",
+      "path": "novasparx-runtime/_framework/System.IO.Pipelines.f8xshcmfoh.wasm",
       "bytes": 5909,
-      "sha256": "c39930eb14f0c5130161c57cc259558b77bdd543ac14fb8d7c3e21c4c1787362"
+      "sha256": "3f1825dfa8e86f7d6a756e1c11c0f5e196a072c7016dd6697c6529b7ec697eac"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Linq.Expressions.7bn9n0d2ou.wasm",
-      "bytes": 427285,
-      "sha256": "43a584b3ef6fd681403b148068dfedd0a84d7a7bb5d545260f6b1885b3fe1ada"
-    },
-    {
-      "path": "novasparx-runtime/_framework/System.Linq.jk8t8r0k7h.wasm",
+      "path": "novasparx-runtime/_framework/System.Linq.1fc4icyap1.wasm",
       "bytes": 70933,
-      "sha256": "a3247979b6b080a24f9d7f9da5c581a799d0c078c014e7d1910fb9ffa53440cc"
+      "sha256": "2346c4166f8df6f2bc6239daf0719cf9d1b1af78035c17682f4b2644283b74f8"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Memory.kewebcylgb.wasm",
+      "path": "novasparx-runtime/_framework/System.Linq.Expressions.hmxm25ifsk.wasm",
+      "bytes": 427285,
+      "sha256": "b9a9591614d21a7e10874e1ce79f840a4bade64f2e1a5ec9ef8d536cc9c27265"
+    },
+    {
+      "path": "novasparx-runtime/_framework/System.Memory.9utpu4lxx0.wasm",
       "bytes": 15125,
-      "sha256": "7469f4b88159c985b8447267fa04179e6021fb8c4c50bc8af147280acbe13165"
+      "sha256": "516101ef48f13d937e2234e233cd14d8b4269aa385b4ecfcdb376a48ed31a074"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Net.Http.34t3yv8ion.wasm",
+      "path": "novasparx-runtime/_framework/System.Net.Http.ib8gmq4wzv.wasm",
       "bytes": 148757,
-      "sha256": "dd0b7f7056100a00c94468644ec02fbd24f6ddcc06bca1b3c9bca9371c74a7bd"
+      "sha256": "1e4cc7e65dbcbca216cee2dc880dbb22a02fb3409ac707a2bc3bb6bebb457aff"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Net.Primitives.vjfvez2wnw.wasm",
+      "path": "novasparx-runtime/_framework/System.Net.Primitives.ofnbejzy5r.wasm",
       "bytes": 7957,
-      "sha256": "7bba0eebce68ba717f4f1a53c5d4654a1b3e3c02f06364158429b62b820d8faa"
+      "sha256": "64f55dea64cd98f54e36e98e17e9a4415541e613ea869f1c6605bbde3af48408"
     },
     {
       "path": "novasparx-runtime/_framework/System.Numerics.Tensors.hckxx41b4z.wasm",
@@ -20875,74 +20870,79 @@
       "sha256": "bff9e32320eba6fff7e46545606af918ea769b16a0ee68aaa99206354b2c99c5"
     },
     {
-      "path": "novasparx-runtime/_framework/System.ObjectModel.dc9vdwtkj7.wasm",
+      "path": "novasparx-runtime/_framework/System.ObjectModel.uo6mmce99z.wasm",
       "bytes": 14613,
-      "sha256": "f34187d5cf12010ec7b417be916d94c8e6dc15524bbcbf21e0dd1cef83cd978f"
+      "sha256": "a28e84b1e4ba8c4d8989cb85a0f169c7d3cb6804550180ebb3822b0e426e3533"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Private.CoreLib.stkv969asz.wasm",
+      "path": "novasparx-runtime/_framework/System.Private.CoreLib.dni459erc5.wasm",
       "bytes": 1998613,
-      "sha256": "300c1b47c8852bc36d8b8319ff3edcb8aed9e30aa0964cd9d697522c1d675461"
+      "sha256": "973f29749d2a9370b64f591eb4bd478f218e485ac0a2d5f27973ee292b005c42"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Private.Uri.v4lagufa9m.wasm",
+      "path": "novasparx-runtime/_framework/System.Private.Uri.5jgkdq6h23.wasm",
       "bytes": 70421,
-      "sha256": "7f419221b8c9243d51ef4029bd72d5bad84ef31e99b56db68c2b86ac1c2b878d"
+      "sha256": "4ffaa418d30641cf88459a451c3c8f7e0821a93764039b4e02a5f2549a82e9eb"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Private.Xml.Linq.f52zj7kstd.wasm",
+      "path": "novasparx-runtime/_framework/System.Private.Xml.Linq.5ajq94outx.wasm",
       "bytes": 42773,
-      "sha256": "a3a4c78f1d67e70d65929605e837f8de93331c153d2e7b2b5d2a0ba2f9eee07d"
+      "sha256": "1d1dba96c0cdc9c4689867981856b02fd0ba0a96c6cfddbe96705f9f2beb1a1e"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Private.Xml.wzf1vpwaq3.wasm",
-      "bytes": 1306901,
-      "sha256": "c4f533207068bcdfb4d3637eb61cee57cca31868b689220a37af86fcd45a7e94"
+      "path": "novasparx-runtime/_framework/System.Private.Xml.bi1xt9xes8.wasm",
+      "bytes": 1307413,
+      "sha256": "e316533c62e417b46ee13de779a0d88592da5e658f9bcd99c7ac56d20f43fb36"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Runtime.InteropServices.JavaScript.5rdlzrl1gx.wasm",
+      "path": "novasparx-runtime/_framework/System.Runtime.InteropServices.JavaScript.3bdphhfalm.wasm",
       "bytes": 43285,
-      "sha256": "1fe821d8ca5158ffa0768fdaebc8019a72629eca60f85862a543b2508e7fe1a9"
+      "sha256": "61eb471707a294bfed02a379a9a1d0dab4b496c024180b77d3f8dde1c1c978b7"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Runtime.Numerics.kjgtdyf57s.wasm",
+      "path": "novasparx-runtime/_framework/System.Runtime.Numerics.we57sy4kod.wasm",
       "bytes": 96021,
-      "sha256": "00e28394a3b825829f685f878b4ae4f56af4e99aa86277d41c25fa68d2dd29bf"
+      "sha256": "d8447e2e3d3ba623d79e2ff9bcd811b86d1bc16838d11e127231b05650baf746"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Runtime.Serialization.Formatters.9pbq9tghlg.wasm",
+      "path": "novasparx-runtime/_framework/System.Runtime.Serialization.Formatters.84bvvcziqk.wasm",
       "bytes": 7957,
-      "sha256": "bd3aa6d4f52c2206631d19f0e31278deffea4b09a6a801aa85cc6e5dec1c90d7"
+      "sha256": "08299acafc20d3601dd0974ba73b6158eee7acdd4e7cb0fb42a4a9487b14fa70"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Runtime.Serialization.Primitives.8eijdxaj8k.wasm",
+      "path": "novasparx-runtime/_framework/System.Runtime.Serialization.Primitives.ghq0hn8azm.wasm",
       "bytes": 5909,
-      "sha256": "e09417fdeb4dfc633b5ca34670cee3abf469a53bae9828f115035b99c9ccbc88"
+      "sha256": "ec0c353a92d4895bf98aaff77973f8727b2730bef3aeaa69cd073452e6617476"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Security.Cryptography.vl6ecwvw9k.wasm",
+      "path": "novasparx-runtime/_framework/System.Security.Cryptography.5y2mlnaiqa.wasm",
       "bytes": 47893,
-      "sha256": "0debb9eee6f941a4f1649924a5aadc152f1ca18996405b4f21a9c19211d488c2"
+      "sha256": "6dc9673a01665f5b6d98cc6a218120662b0a87be9803b09028dcac2294d7aeb1"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Text.Encodings.Web.gve7r38p7j.wasm",
+      "path": "novasparx-runtime/_framework/System.Text.Encodings.Web.uq206opcxq.wasm",
       "bytes": 29461,
-      "sha256": "0cee38940559266915559ba700a31d84907365f4e24b36d1522a8e8edd9a1d00"
+      "sha256": "1a3c3a4cc7f20eded99a0eaa1ab8e31ecf08bb65b8265bc044921da90bd96d2f"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Text.Json.k56i8aarn2.wasm",
+      "path": "novasparx-runtime/_framework/System.Text.Json.7izznkmivb.wasm",
       "bytes": 208149,
-      "sha256": "a8bf8ac32344838c3d905eb592e5809e555005b7cb427ccf7b418bb1ea79fbd2"
+      "sha256": "813a8d2d0f8a9860cffb36fa42e4545d92415155dd7218a0f2360ab3920a02e5"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Text.RegularExpressions.ibgrry4dzq.wasm",
+      "path": "novasparx-runtime/_framework/System.Text.RegularExpressions.s7xpffg1n7.wasm",
       "bytes": 251157,
-      "sha256": "5ece61cd3a6bf03f3a58c4ae06a9bc366de4afa1078b507a04cdf43b56215c81"
+      "sha256": "68bfa4db88b0b7295f71335176d99cb8029cafc9f04225679220464d2d719ae8"
     },
     {
-      "path": "novasparx-runtime/_framework/System.Xml.Linq.pzw688hdq1.wasm",
+      "path": "novasparx-runtime/_framework/System.Xml.Linq.6wuwtpojma.wasm",
       "bytes": 4373,
-      "sha256": "7b9b71b657b457f8e567ee656b11defa4da8db17b01e1eba015a43ae3f325e57"
+      "sha256": "9a1ae1a9b71d5396d7d72e6d87fda5ecefd14d3c73c48db07034f1269d92aef6"
+    },
+    {
+      "path": "novasparx-runtime/_framework/System.bzv2fdl90t.wasm",
+      "bytes": 4885,
+      "sha256": "999ef2db89b87789cf85e90309a5ffb389dd654838b6e133a063e344fc355ecc"
     },
     {
       "path": "novasparx-runtime/_framework/UE4Config.t1je001u3g.wasm",
@@ -20957,22 +20957,22 @@
     {
       "path": "novasparx-runtime/_framework/dotnet.js",
       "bytes": 54598,
-      "sha256": "42b9abda497346a1c0391efa73e16fc59df3155091a55d7fc5f67b38d21c875e"
+      "sha256": "239416c0e9d4c156f6c06147aa3037d7c8698db9ae917135be8a9d845004f3e5"
     },
     {
-      "path": "novasparx-runtime/_framework/dotnet.native.4ealqmde62.js",
-      "bytes": 253542,
-      "sha256": "2416f394538296af9057c16dd948602caf1437c27374753b18a4fc08203c810d"
+      "path": "novasparx-runtime/_framework/dotnet.native.fv4zn556y2.js",
+      "bytes": 253526,
+      "sha256": "958189c751829fca81eb5ebf76f83cb9c520e76619c38ce3e67c8af9ab7d33f3"
     },
     {
-      "path": "novasparx-runtime/_framework/dotnet.native.wb2e70lgx2.wasm",
-      "bytes": 3101972,
-      "sha256": "b44589d8b1eccdffb4247b94bcbfecaaae30227d1294bf9715c865b8aa46dc99"
+      "path": "novasparx-runtime/_framework/dotnet.native.hav3n9sfn5.wasm",
+      "bytes": 3102649,
+      "sha256": "d783f92679fd34289d6aa9b5612db0629d63f5da8118dbd139308d96b2e03499"
     },
     {
-      "path": "novasparx-runtime/_framework/dotnet.runtime.v06hirbjsv.js",
-      "bytes": 198480,
-      "sha256": "41b9eaad9187b46abbc2e752d7bfc06043e91fd264a61aecc959650fa24799db"
+      "path": "novasparx-runtime/_framework/dotnet.runtime.v2rwe8u38b.js",
+      "bytes": 197975,
+      "sha256": "e9206a0db2cbcb8eb407177bc0c66888ef7b8597cb4ee17e1d18564f77a54bb5"
     },
     {
       "path": "novasparx-runtime/_framework/icudt_CJK.tjcz0u77k5.dat",
@@ -23592,12 +23592,12 @@
     {
       "path": "novasparx-runtime/release.json",
       "bytes": 1176,
-      "sha256": "616e7ec5da29b040c53118ca725766a76385b2ff4b3c2eb54254d256e0d120a5"
+      "sha256": "7bbaa7dc155bd0acd31cba3fb6cb4fb6757c4db2e1c6097889dfbef32a23cf25"
     },
     {
       "path": "novasparx-runtime/runtime-source.json",
-      "bytes": 190,
-      "sha256": "d7ba888d6a88643c27afd2c6b002acad0a86cbd6d8cb9de3071fd7383535e94a"
+      "bytes": 173,
+      "sha256": "df706d0db01513ec756f6ad99f2b81c6e3f968c2cda5c53eea515967ffcfb027"
     },
     {
       "path": "novasparx-runtime/studio-location-index/00.json.gz",
@@ -24906,13 +24906,13 @@
     },
     {
       "path": "preview.js",
-      "bytes": 122999,
-      "sha256": "9dd2c810fcba8e236903e53d0e77e4bb2d11cd231f914d2b7e779a0fae489e51"
+      "bytes": 123147,
+      "sha256": "bb01a8a24dedf297d14e4cd2fbb76ab055ba280a07a10c991fa5c571488c6cf1"
     },
     {
       "path": "style.css",
-      "bytes": 49660,
-      "sha256": "d4beaa0dcb7ea924a041354a26089d9a569bba2937984961c39281930bf85741"
+      "bytes": 50215,
+      "sha256": "41596db5e490a6546a534d5ce7233e39adae36704434c967fc39656048f99b9e"
     },
     {
       "path": "sync_fortnite_assets.py",
@@ -24926,8 +24926,8 @@
     },
     {
       "path": "tools.js",
-      "bytes": 168081,
-      "sha256": "3e63d0219be816bb16531f66b2ed03d5ba74a234ebf369a709bb423079097c3a"
+      "bytes": 171060,
+      "sha256": "bf40ba39f87daabddad7b5125f7ead8ef6ebcb3f5b65dd56702fbf77f47e8394"
     }
   ]
 }

@@ -3876,13 +3876,16 @@
       };
     }
 
-    const requestedKind =
+    let requestedKind =
       String(
         options.assetKind ||
         options.classification
           ?.kind ||
         ""
       ).toLowerCase();
+
+    // The runtime returns the same geometry for skins as for static meshes.
+    if (requestedKind === "skeletalmesh") requestedKind = "staticmesh";
 
     if (meshPreview && (meshPreview.path !== clean || requestedKind !== "staticmesh")) release(meshPreview.path);
 
