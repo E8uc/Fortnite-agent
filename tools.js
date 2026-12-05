@@ -977,6 +977,43 @@
 
   // The JSON service can be down. An SM_ name is still good enough to offer the
   // viewer, because the engine checks the real class before drawing anything.
+  // An outfit definition has nothing to draw itself; its meshes share its name.
+  function outfitName(path) {
+    return String(path || "").match(/\/Characters\/Character_([^/.]+)\.uasset$/i)?.[1] || "";
+  }
+
+  async function showSkinParts(root, skin) {
+    const meta = root.querySelector(".asset-search-meta");
+
+    try {
+      const data = await window.FortniteAgent.searchDatabase("skin", skin);
+      const own = new RegExp(`_${skin.replace(/[^a-z0-9_]/gi, "")}(?:_|\\.uasset$)`, "i");
+      const parts = (data?.allResults || data?.results || [])
+        .filter((item) => own.test(item.path) &&
+          window.FNAAAssetDiagnosis.diagnosePath(item.path).kind === "skeletalmesh" &&
+          !/_(?:Skeleton|Physics|PhysicsAsset|AnimBP|CtrlRig|PoseAsset)\.uasset$/i.test(item.path))
+        .sort((a, b) => a.path.split("/").pop().length - b.path.split("/").pop().length)
+        .slice(0, 40);
+
+      if (!parts.length) {
+        if (meta) meta.textContent = `No meshes found by the name ${skin}.`;
+        return;
+      }
+
+      releaseAssetPreviews(root);
+      root.innerHTML = parts.map((item) => pathCard(item, false, false)).join("");
+      hydrateAssetCards(root);
+
+      const note = document.createElement("div");
+      note.className = "tool-note asset-search-meta";
+      note.textContent = `${skin}: ${parts.length} mesh part${parts.length === 1 ? "" : "s"}. Press Search to go back.`;
+      root.prepend(note);
+      root.scrollIntoView({ block: "start" });
+    } catch (error) {
+      if (meta) meta.textContent = window.FNAAErrors?.text("SR", error) || "Search failed.";
+    }
+  }
+
   // The viewer draws both; skins show in their bind pose.
   function isMeshKind(kind) {
     return kind === "staticmesh" || kind === "skeletalmesh";
@@ -986,7 +1023,7 @@
     if (["typed-path", "export-json", "inspection"].includes(classification.source)) return true;
 
     const name = String(card.dataset.assetPath || "").split("/").pop();
-    return classification.source === "path-fallback" && /^(?:SM|SK|SKM)_/i.test(name) &&
+    return classification.source === "path-fallback" && /^(?:SM|SK|SKM|[FM]_(?:MED|LRG|SML|TAL))_/i.test(name) &&
       !/_(?:Skeleton|PhysicsAsset|Physics|AnimBP)\b/i.test(name);
   }
 
@@ -1117,7 +1154,14 @@
         '[data-asset-action="preview"]'
       );
 
-    if (previewButton) {
+    const skin = outfitName(card.dataset.assetPath);
+
+    if (previewButton && skin) {
+      previewButton.disabled = false;
+      previewButton.dataset.skin = skin;
+      previewButton.dataset.closedLabel = "View Parts";
+      previewButton.textContent = "View Parts";
+    } else if (previewButton) {
       if (
         kind === "audio" &&
         capabilities.canListen ===
@@ -2278,6 +2322,11 @@
 
         const action =
           button.dataset.assetAction;
+
+        if (action === "preview" && button.dataset.skin) {
+          await showSkinParts(root, button.dataset.skin);
+          return;
+        }
 
         window.FortnitePreview?.releaseMeshPreview?.(
           isMeshKind(card.dataset.assetKind) && ["preview", "model"].includes(action) ? path : ""
@@ -3912,7 +3961,6 @@
 
   const TAG_FILTERS = {
     "static mesh": "type:mesh",
-    mesh: "type:mesh",
     static: "type:mesh",
     audio: "type:audio",
     sound: "type:audio",

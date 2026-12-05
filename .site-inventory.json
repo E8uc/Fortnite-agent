@@ -32,12 +32,12 @@
     {
       "path": "app.js",
       "bytes": 147470,
-      "sha256": "da0ff88bd4fbe6680097c19eb3c8e87bb163116c7a13b3af21cc311083fe9856"
+      "sha256": "9e91e358d5916c1dd3af2acaa2bcd28c37b0187cf6d3cb4c74fad55c9e966b86"
     },
     {
       "path": "asset-diagnosis.js",
-      "bytes": 10868,
-      "sha256": "c5e615f6cb8a67b8a1ae4bd4c7c824c72d86ef961bc8faaafb605860928e8424"
+      "bytes": 11180,
+      "sha256": "fc9f9335bc0eb3281472c6a01940f2681ee0dcd3955a046b9288ee1b344c3885"
     },
     {
       "path": "asset-filters.js",
@@ -20491,8 +20491,8 @@
     },
     {
       "path": "database-worker.js",
-      "bytes": 25061,
-      "sha256": "3d56ea5f6700dd7b607ab093185e75fe84b4d30497720feb785ee8424fbaeb74"
+      "bytes": 25450,
+      "sha256": "4953ad8ad33a6a5396d4f0efe4b58c59bcaf5e35740c79b33d325bf934d36eba"
     },
     {
       "path": "diagnosis-corpus.json",
@@ -20597,7 +20597,7 @@
     {
       "path": "index.html",
       "bytes": 16184,
-      "sha256": "789cb9e1b8aeddcec293846bb84506a34e9f2d1561c03e77531e4a6744fee545"
+      "sha256": "7055d10d1b16e12076887453396f1fae346a59d2b52fb8132394e5ca28a55d40"
     },
     {
       "path": "novasparx-associations.js",
@@ -24926,8 +24926,8 @@
     },
     {
       "path": "tools.js",
-      "bytes": 171060,
-      "sha256": "bf40ba39f87daabddad7b5125f7ead8ef6ebcb3f5b65dd56702fbf77f47e8394"
+      "bytes": 173090,
+      "sha256": "730912b50b966856fd18bda1b75cd44fdc6c178900ac878e69d3a1e4fef204bf"
     }
   ]
 }
