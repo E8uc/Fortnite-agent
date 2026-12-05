@@ -3961,7 +3961,6 @@
 
   const TAG_FILTERS = {
     "static mesh": "type:mesh",
-    mesh: "type:mesh",
     static: "type:mesh",
     audio: "type:audio",
     sound: "type:audio",
