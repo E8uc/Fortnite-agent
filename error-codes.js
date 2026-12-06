@@ -34,7 +34,9 @@
     const message = String(error?.message || error || "Unknown error").split("\n")[0].slice(0, 300);
     const at = where(error);
     const code = `${area}-${hash(`${at?.file}:${at?.line}:${message.replace(/\d{4,}/g, "#")}`)}`;
-    const detail = String(error?.stack || error?.message || error || "").slice(0, 1500);
+    const causes = [];
+    for (let e = error; e && causes.length < 4; e = e.cause) causes.push(String(e.message || e));
+    const detail = `${causes.join("\n< ")}\n${String(error?.stack || "")}`.slice(0, 2500);
     const entry = { code, file: at?.file || "unknown", line: at?.line || 0, message, detail, time: new Date().toISOString() };
 
     try {

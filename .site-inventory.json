@@ -20576,8 +20576,8 @@
     },
     {
       "path": "error-codes.js",
-      "bytes": 2772,
-      "sha256": "8e93dfe997d2a666f70c94c0c9405e3d559ac537dae3d4f308b78797e7606465"
+      "bytes": 2895,
+      "sha256": "3ebd58a36dff223fcf5684d060b090ecea2166dcd02bd291a58fddf6d75a684f"
     },
     {
       "path": "fnaa-v101.css",
@@ -20597,7 +20597,7 @@
     {
       "path": "index.html",
       "bytes": 16184,
-      "sha256": "0a7f6bde22e3bdb506dbaae11a893dd8199fe7c7da65e7630fb9b062cc93088e"
+      "sha256": "37cb889afaccaf863a7325a58a8081e2df7aac2d6fc36e29de880885c6fc9ff3"
     },
     {
       "path": "novasparx-associations.js",
