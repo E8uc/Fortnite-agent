@@ -34,7 +34,8 @@
     const message = String(error?.message || error || "Unknown error").split("\n")[0].slice(0, 300);
     const at = where(error);
     const code = `${area}-${hash(`${at?.file}:${at?.line}:${message.replace(/\d{4,}/g, "#")}`)}`;
-    const entry = { code, file: at?.file || "unknown", line: at?.line || 0, message, time: new Date().toISOString() };
+    const detail = String(error?.stack || error?.message || error || "").slice(0, 1500);
+    const entry = { code, file: at?.file || "unknown", line: at?.line || 0, message, detail, time: new Date().toISOString() };
 
     try {
       sessionStorage.setItem(STORE, JSON.stringify([entry, ...read().filter(x => x.code !== code)].slice(0, LIMIT)));
@@ -51,6 +52,18 @@
   });
   globalThis.addEventListener?.("unhandledrejection", event => {
     if (event.reason?.name !== "AbortError") record("PR", event.reason);
+  });
+
+  // Tapping an error line shows what is behind its code, so the developer can be sent it.
+  globalThis.document?.addEventListener("click", event => {
+    const node = event.target.closest?.("*");
+    const found = /Oh u catched me , i am ([A-Z]{2}-[0-9A-F]{8})/.exec(node?.textContent || "");
+    if (!found || (node.children.length && node.textContent.length > 120)) return;
+    const entry = read().find(x => x.code === found[1]);
+    if (!entry) return;
+    const text = `${entry.code}\n${entry.file}:${entry.line}\n${entry.detail || entry.message}`;
+    try { navigator.clipboard?.writeText(text); } catch {}
+    alert(text);
   });
 
   globalThis.FNAAErrors = Object.freeze({
