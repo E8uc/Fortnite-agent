@@ -574,11 +574,19 @@ function installRangeRelayFetch(relayEndpoint, assetSession = false) {
   };
 }
 
+// .NET traces in the browser carry no message, so it is added in front.
+function describeError(error) {
+  const message = String(error?.message || "");
+  const stack = String(error?.stack || "");
+  if (!message && !stack) return String(error || "Unknown worker error");
+  return stack.includes(message) ? stack : `${message}\n${stack}`;
+}
+
 function fail(error) {
   try {
     postMessage({
       type: "error",
-      error: String(error?.stack || error || "Unknown worker error")
+      error: describeError(error)
     });
   } catch {}
 }
