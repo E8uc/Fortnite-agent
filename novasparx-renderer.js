@@ -1007,6 +1007,7 @@
 
         if (mipmaps) {
           gl.generateMipmap(gl.TEXTURE_2D);
+          sharpen(gl);
           if (gl.getError() !== gl.NO_ERROR) {
             // Keep the valid base map if mip allocation hits browser pressure.
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -1398,6 +1399,8 @@
         gl.generateMipmap(
           gl.TEXTURE_2D
         );
+
+        sharpen(gl);
       }
 
       throwIfAborted(
@@ -1482,6 +1485,25 @@
       imageUrl =
         null;
     }
+  }
+
+  // Keeps textures crisp at steep viewing angles where the GPU supports it.
+  function sharpen(gl) {
+    const ext =
+      gl.getExtension("EXT_texture_filter_anisotropic");
+
+    if (!ext) return;
+
+    const level = Math.min(
+      8,
+      gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 1
+    );
+
+    gl.texParameterf(
+      gl.TEXTURE_2D,
+      ext.TEXTURE_MAX_ANISOTROPY_EXT,
+      level
+    );
   }
 
   function alphaMode(mode) {

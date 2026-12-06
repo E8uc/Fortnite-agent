@@ -1,7 +1,7 @@
 {
   "schema": "fnaa.site-inventory.v1",
   "fortniteBuild": "++Fortnite+Release-42.30-CL-58557680-Windows",
-  "runtimeSourceRevision": "32554ff623c8952de54c920e37b64f5d6875f6af",
+  "runtimeSourceRevision": "5522e8121635ae48cddcff20cf6c02a03e224191",
   "dataManifestSha256": "004c91427f81e6cbbe35351d631d731d171e5c4ff33e27a27ae524c6c3c31f11",
   "files": [
     {
@@ -20597,7 +20597,7 @@
     {
       "path": "index.html",
       "bytes": 16184,
-      "sha256": "37cb889afaccaf863a7325a58a8081e2df7aac2d6fc36e29de880885c6fc9ff3"
+      "sha256": "1657ada160c780bd037fd83288d65e6444bf0daef427f2bc7bdf32e161599469"
     },
     {
       "path": "novasparx-associations.js",
@@ -20661,8 +20661,8 @@
     },
     {
       "path": "novasparx-renderer.js",
-      "bytes": 87050,
-      "sha256": "89fc8d1184cf8950ebf709d8446a71492a093d49e0e40784eb8f4c88055d3da2"
+      "bytes": 87507,
+      "sha256": "3dc2f015527d9c856e2debc1065f0217f00d711354cd643378992cc66166c1a1"
     },
     {
       "path": "novasparx-runtime/_framework/AssetRipper.TextureDecoder.99vonl6q1h.wasm",
@@ -20690,9 +20690,9 @@
       "sha256": "f44b6d04b06c909d313f5a3e787a72507fe81227dd130436b0978efb68071f6e"
     },
     {
-      "path": "novasparx-runtime/_framework/CUE4Parse.BrowserProbe.3qmfo8wfsx.wasm",
+      "path": "novasparx-runtime/_framework/CUE4Parse.BrowserProbe.ysmzpr0z0h.wasm",
       "bytes": 145685,
-      "sha256": "35e73015f0b5df37e6fa1d4091afdd10c1b5b1dc8c90f50ddd9321daa4f1dd25"
+      "sha256": "cedccf372557739ae0dbe52a0f835517ec5ab25040ca2a9ee7fb2e49d4ad6e72"
     },
     {
       "path": "novasparx-runtime/_framework/CUE4Parse.tldlrup21d.wasm",
@@ -20957,7 +20957,7 @@
     {
       "path": "novasparx-runtime/_framework/dotnet.js",
       "bytes": 54598,
-      "sha256": "239416c0e9d4c156f6c06147aa3037d7c8698db9ae917135be8a9d845004f3e5"
+      "sha256": "ac47aeede49fdd8d6abd8d135cf1d51f96df2fe1cb969bcbb0a525aeded14d06"
     },
     {
       "path": "novasparx-runtime/_framework/dotnet.native.fv4zn556y2.js",
@@ -23592,12 +23592,12 @@
     {
       "path": "novasparx-runtime/release.json",
       "bytes": 1176,
-      "sha256": "7bbaa7dc155bd0acd31cba3fb6cb4fb6757c4db2e1c6097889dfbef32a23cf25"
+      "sha256": "a226b843ad799137501406df1e184a8dcc53ab51fe48c14691e602e741c1032c"
     },
     {
       "path": "novasparx-runtime/runtime-source.json",
       "bytes": 173,
-      "sha256": "df706d0db01513ec756f6ad99f2b81c6e3f968c2cda5c53eea515967ffcfb027"
+      "sha256": "3e86ebcfc511e85139842722a3cdbd44fd0e87766fa374782e608cb62f882ff4"
     },
     {
       "path": "novasparx-runtime/studio-location-index/00.json.gz",
