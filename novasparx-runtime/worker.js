@@ -673,6 +673,12 @@ try {
     }
   });
 
+  setModuleImports("error-view", {
+    report(message) {
+      postMessage({ type: "error", error: String(message || "").slice(0, 2000) });
+    }
+  });
+
   setModuleImports("audio-view", {
     render(format, encoded, path) {
       const cleanFormat =
