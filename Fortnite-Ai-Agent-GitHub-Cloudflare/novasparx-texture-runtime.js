@@ -544,7 +544,7 @@
               cache:
                 options.refresh
                   ? "no-store"
-                  : "force-cache"
+                  : "no-cache"
             }
           );
 
@@ -615,7 +615,7 @@
               cache:
                 options.refresh
                   ? "no-store"
-                  : "force-cache"
+                  : "no-cache"
             }
           );
 
@@ -702,7 +702,9 @@
       await fetchBytes(
         new URL(
           shard +
-          ".json.gz",
+          ".json.gz?v=" +
+          encodeURIComponent(
+            studioLocationManifest?.fortniteVersion || ""),
           STUDIO_LOCATION_BASE
         ),
         MAX_SHARD_GZIP_BYTES,
@@ -856,7 +858,9 @@
       await fetchBytes(
         new URL(
           shard +
-          ".json.gz",
+          ".json.gz?v=" +
+          encodeURIComponent(
+            locationManifest?.fortniteVersion || ""),
           LOCATION_BASE
         ),
         MAX_SHARD_GZIP_BYTES,
@@ -1593,7 +1597,7 @@
     task.promise = (async () => {
       const data = await fetchJson(new URL("release.json", RUNTIME_BASE), 128 * 1024,
         "NovaSparx browser release descriptor", {
-          signal: options.signal, cache: options.refresh ? "no-store" : "force-cache"
+          signal: options.signal, cache: options.refresh ? "no-store" : "no-cache"
         });
       throwIfAborted(options.signal);
       if (task.generation !== browserReleaseGeneration) throw abortError(options.signal, "texture-cache-reset");
