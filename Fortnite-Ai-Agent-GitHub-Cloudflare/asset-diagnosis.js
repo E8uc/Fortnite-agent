@@ -126,7 +126,7 @@
         kind = rules.find(([pattern]) => pattern.test(name))?.[1] || "other";
         // Character meshes carry a body-type prefix instead of SK_.
         if (kind === "other" && /\/meshes\/(?:parts\/)?[^/]+$/.test(full) && /^[fm]_(?:med|lrg|sml|tal)_/.test(name) &&
-            !/_(?:skeleton|physics|physicsasset|animbp|ctrlrig|lodsettings|poseasset)$/.test(name)) kind = "skeletalmesh";
+            !/_(?:skeleton|physics|physicsasset|animbp|ctrlrig|lodsettings|poseasset|parameters|params|dynamics|colliders?|collision|cloth|settings|config)$/.test(name)) kind = "skeletalmesh";
         // Generic Audio/Mesh/UI directories can contain unrelated asset types,
         // so only use folder names that are strong asset-family evidence.
         if (kind === "other") {
