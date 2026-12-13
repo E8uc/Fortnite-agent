@@ -1753,6 +1753,13 @@
       )
     );
 
+    // Studio manifests do not carry global.utoc, so the engine borrows it from
+    // the Live manifest of the same build.
+    const liveManifest = browserReleaseCache?.manifestSources?.live?.url;
+    if (location?.manifestKind === "studio" && liveManifest) {
+      url.searchParams.set("globalManifest", manifestRelayUrl(liveManifest));
+    }
+
     url.searchParams.set(
       "chunkBase",
       chunkBaseUrl()
