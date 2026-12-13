@@ -1721,6 +1721,12 @@
         RUNTIME_BASE
       );
 
+    // A new engine build must not run behind a cached copy of worker.js.
+    url.searchParams.set(
+      "rev",
+      String(browserReleaseCache?.runtimeSourceRevision || "").slice(0, 12)
+    );
+
     url.searchParams.set(
       "test",
       mode === "mesh"
