@@ -1024,7 +1024,7 @@
 
     const name = String(card.dataset.assetPath || "").split("/").pop();
     return classification.source === "path-fallback" && /^(?:SM|SK|SKM|[FM]_(?:MED|LRG|SML|TAL))_/i.test(name) &&
-      !/_(?:Skeleton|PhysicsAsset|Physics|AnimBP)\b/i.test(name);
+      !/_(?:Skeleton|PhysicsAsset|Physics|AnimBP|Parameters|Params|Dynamics|Colliders?|Collision|Cloth|Settings|Config)\b/i.test(name);
   }
 
   function setAssetTags(

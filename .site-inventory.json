@@ -36,8 +36,8 @@
     },
     {
       "path": "asset-diagnosis.js",
-      "bytes": 11180,
-      "sha256": "fc9f9335bc0eb3281472c6a01940f2681ee0dcd3955a046b9288ee1b344c3885"
+      "bytes": 11250,
+      "sha256": "23cab2a727bb94ad1eb5baf3acd97506a03d147239a0dddf30cbc31ba91026b0"
     },
     {
       "path": "asset-filters.js",
@@ -18097,7 +18097,7 @@
     {
       "path": "index.html",
       "bytes": 16184,
-      "sha256": "0281aeb0e7e8568f810c337aa149e30e505fd443c9f46fc2da06925903ea093d"
+      "sha256": "18065d7c0c2d029bf34dab126e2f32eac746dd902def17f0fa02a45b8b8f8cfe"
     },
     {
       "path": "novasparx-associations.js",
@@ -22436,8 +22436,8 @@
     },
     {
       "path": "tools.js",
-      "bytes": 173090,
-      "sha256": "730912b50b966856fd18bda1b75cd44fdc6c178900ac878e69d3a1e4fef204bf"
+      "bytes": 173160,
+      "sha256": "fea69e4a4da544f96b285fad0ec890bc7d31d30d761a0b8384587b591cb9f3b2"
     }
   ]
 }
