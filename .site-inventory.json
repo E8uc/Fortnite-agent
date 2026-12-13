@@ -22391,8 +22391,8 @@
     },
     {
       "path": "novasparx-texture-runtime.js",
-      "bytes": 77209,
-      "sha256": "d6d99823bf326f5f2a6615505ab4b4ec372ac145458325383f4ba5095cfde12e"
+      "bytes": 77382,
+      "sha256": "9d3e1a501f2a4c035f8772ad7e88427b655f1ad5ce9679ae2e662e3650e14d48"
     },
     {
       "path": "novasparx-texture-runtime.selftest.mjs",
