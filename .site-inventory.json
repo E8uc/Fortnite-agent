@@ -18097,7 +18097,7 @@
     {
       "path": "index.html",
       "bytes": 16184,
-      "sha256": "f9b4f9d39c81829d5e93fb747cf7c838403df63b1ab70ae41917b53dd0d799f0"
+      "sha256": "0ac37e49cf9971de21f6b696a8b059cc58f88352b82252134daf810015571768"
     },
     {
       "path": "novasparx-associations.js",
@@ -22406,8 +22406,8 @@
     },
     {
       "path": "novasparx-texture-runtime.js",
-      "bytes": 77925,
-      "sha256": "91a995ac56817e9b0b2ebc195960833789b68088dae848373ddfb5efe5010987"
+      "bytes": 78020,
+      "sha256": "78ac896a4a0a8db8e4210747140b3d8398b4e8f88ac3c43a31f9a4a4ab6d678a"
     },
     {
       "path": "novasparx-texture-runtime.selftest.mjs",
