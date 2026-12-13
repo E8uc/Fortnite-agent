@@ -849,6 +849,12 @@ try {
                       .get("aesApi") ||
                     "https://export-service-new.dillyapis.com/v1/aes"
                   ),
+                "--resolve-texture-global-manifest-url=" +
+                  String(
+                    workerUrl.searchParams
+                      .get("globalManifest") ||
+                    ""
+                  ),
                 "--resolve-texture-package-index-base=" +
                   String(
                     workerUrl.searchParams
