@@ -1,7 +1,7 @@
 {
   "schema": "fnaa.site-inventory.v1",
   "fortniteBuild": "++Fortnite+Release-44.00-CL-61384392-Windows",
-  "runtimeSourceRevision": "bc443f8966c01f22cb714b8ed8a33fdac9d11cb1",
+  "runtimeSourceRevision": "d4e474631fda664b2d16c34335e26d80bf93d8f5",
   "dataManifestSha256": "58526496817498444b4234ee58f63b9c28501eaee6e17ba9b0a211b7eb9fb653",
   "files": [
     {
@@ -18200,6 +18200,11 @@
       "sha256": "806e9c02f63852357674ea4f82bb316fb5f5e9cb65006d0582b3eafa08df0115"
     },
     {
+      "path": "novasparx-runtime/_framework/CUE4Parse.BrowserProbe.agsay15vfy.wasm",
+      "bytes": 147733,
+      "sha256": "763bba7616b38acdbbfaaebc6c17c18ffbca60cbaea421d87dbd0ddfdafd65d9"
+    },
+    {
       "path": "novasparx-runtime/_framework/CUE4Parse.BrowserProbe.au95hqd2ia.wasm",
       "bytes": 146709,
       "sha256": "126af69591ceb6fd52a55ea71c31f2175f2f252e7c026466c7736d6cc369d1b6"
@@ -18472,7 +18477,7 @@
     {
       "path": "novasparx-runtime/_framework/dotnet.js",
       "bytes": 55036,
-      "sha256": "c8c80d45c1168d0fc3a5b637e04bd8c09d0081b50e600c98eae4f4f556f1408a"
+      "sha256": "23938779172f3fa6539f844d1f0b05b81d1ccca4cbf8ae74c44cb853bdb0b7d4"
     },
     {
       "path": "novasparx-runtime/_framework/dotnet.native.cm699jfzy6.wasm",
@@ -21107,12 +21112,12 @@
     {
       "path": "novasparx-runtime/release.json",
       "bytes": 1176,
-      "sha256": "97eb8348fb10ad834a080f8b070d3cf1f02b3c17dc574ff08bd7ff43938027ea"
+      "sha256": "56ac4c7a24ff35243ef9a8af2993d87ebb98bc1fd3c593eb06b41c9eb052de7e"
     },
     {
       "path": "novasparx-runtime/runtime-source.json",
       "bytes": 173,
-      "sha256": "265264f354835dcc8510610d280398fd3bcc07079ab9894b86a87f8f6444fbc9"
+      "sha256": "0551ae95576f5c6b19fc99f4ef8ee04fab500318ae74cba039809fbaf7e6d8ca"
     },
     {
       "path": "novasparx-runtime/studio-location-index/00.json.gz",
