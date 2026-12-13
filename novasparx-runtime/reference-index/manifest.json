@@ -1,7 +1,9 @@
 {
   "schema": "novasparx.asset-references.v1",
-  "builtAt": "2026-10-01T13:58:47.5432424+00:00",
-  "fortniteVersion": "\u002B\u002BFortnite\u002BRelease-42.30-CL-58557680-Windows",
+  "builtAt": "2026-12-13T00:32:03.0813686+00:00",
+  "fortniteVersion": "\u002B\u002BFortnite\u002BRelease-44.00-CL-61384392-Windows",
+  "available": false,
+  "reason": "AssetRegistry.bin is not exposed by the current live manifest/provider.",
   "hash": "fnv1a32-low-byte",
   "meshToBlueprints": {
     "entries": 0,

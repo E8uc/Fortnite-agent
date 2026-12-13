@@ -1,16 +1,16 @@
 {
   "live": {
-    "url": "https://fortnite-direct.dillycdn.com/manifests/XkPoMCKanDV2tPsMjEC9zIodN2hbyw.manifest",
-    "id": "XkPoMCKanDV2tPsMjEC9zIodN2hbyw",
-    "fullBuild": "++Fortnite+Release-42.30-CL-58557680-Windows",
-    "hash": "695af2bdd3e30a09b43796f355d4eb7ede080f78",
-    "size": 10346346
+    "url": "https://fortnite-direct.dillycdn.com/manifests/fDWZL9qED33ZbHB0HkGus-6axyIWiA.manifest",
+    "id": "fDWZL9qED33ZbHB0HkGus-6axyIWiA",
+    "fullBuild": "++Fortnite+Release-44.00-CL-61384392-Windows",
+    "hash": "fb914888270d94d24c0ab728daa936280d5d7d30",
+    "size": 10731774
   },
   "studio": {
-    "url": "https://fortnite-direct.dillycdn.com/manifests/BiIVV24CYn6z52SvNEKDekszCn3DEA.manifest",
-    "id": "BiIVV24CYn6z52SvNEKDekszCn3DEA",
-    "fullBuild": "++Fortnite+Release-42.30-CL-58557680-Windows",
-    "hash": "327592aed7614e23df9d54e035aef85543223ded",
-    "size": 2488350
+    "url": "https://fortnite-direct.dillycdn.com/manifests/XP-FEr26Ed-sY94Tck6u-C8VbVT_Zw.manifest",
+    "id": "XP-FEr26Ed-sY94Tck6u-C8VbVT_Zw",
+    "fullBuild": "++Fortnite+Release-44.00-CL-61384392-Windows",
+    "hash": "eeb19f157bc38a2ade7b233cb1a0d510922e9cc1",
+    "size": 2641923
   }
 }

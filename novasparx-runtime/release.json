@@ -1,27 +1,27 @@
 {
   "schema": "fnaa.browser-release.v1",
-  "fortniteBuild": "++Fortnite+Release-42.30-CL-58557680-Windows",
-  "assetCount": 1804101,
-  "producerRevision": "98f9b88afe956e5856112bb339eb5c724f3383d2",
+  "fortniteBuild": "++Fortnite+Release-44.00-CL-61384392-Windows",
+  "assetCount": 1872931,
+  "producerRevision": "11e518e439db8f0b3639768b603d8f017fc88996",
   "runtimeSourceRevision": "e165df8f05ffebf19971325bfb59ebfbf7322079",
-  "dataManifestSha256": "004c91427f81e6cbbe35351d631d731d171e5c4ff33e27a27ae524c6c3c31f11",
-  "mappingsSha256": "dc34f7e32dc961f60aec11a825b72cf4fc5b78ae49ac401687386e482f2c4f7b",
+  "dataManifestSha256": "58526496817498444b4234ee58f63b9c28501eaee6e17ba9b0a211b7eb9fb653",
+  "mappingsSha256": "06c2cefe489b43c93781fc4ff4653b0963ecd21898325da18eec98e3e36f13ad",
   "classesAvailable": false,
   "referencesAvailable": false,
   "manifestSources": {
     "live": {
-      "fullBuild": "++Fortnite+Release-42.30-CL-58557680-Windows",
-      "hash": "695af2bdd3e30a09b43796f355d4eb7ede080f78",
-      "id": "XkPoMCKanDV2tPsMjEC9zIodN2hbyw",
-      "size": 10346346,
-      "url": "https://fortnite-direct.dillycdn.com/manifests/XkPoMCKanDV2tPsMjEC9zIodN2hbyw.manifest"
+      "fullBuild": "++Fortnite+Release-44.00-CL-61384392-Windows",
+      "hash": "fb914888270d94d24c0ab728daa936280d5d7d30",
+      "id": "fDWZL9qED33ZbHB0HkGus-6axyIWiA",
+      "size": 10731774,
+      "url": "https://fortnite-direct.dillycdn.com/manifests/fDWZL9qED33ZbHB0HkGus-6axyIWiA.manifest"
     },
     "studio": {
-      "fullBuild": "++Fortnite+Release-42.30-CL-58557680-Windows",
-      "hash": "327592aed7614e23df9d54e035aef85543223ded",
-      "id": "BiIVV24CYn6z52SvNEKDekszCn3DEA",
-      "size": 2488350,
-      "url": "https://fortnite-direct.dillycdn.com/manifests/BiIVV24CYn6z52SvNEKDekszCn3DEA.manifest"
+      "fullBuild": "++Fortnite+Release-44.00-CL-61384392-Windows",
+      "hash": "eeb19f157bc38a2ade7b233cb1a0d510922e9cc1",
+      "id": "XP-FEr26Ed-sY94Tck6u-C8VbVT_Zw",
+      "size": 2641923,
+      "url": "https://fortnite-direct.dillycdn.com/manifests/XP-FEr26Ed-sY94Tck6u-C8VbVT_Zw.manifest"
     }
   }
 }
