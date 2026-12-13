@@ -2147,7 +2147,7 @@
               return;
             }
             if (message.type === 'manifest-request' && options.assetContext) {
-              assetManifestBytes(message.url, { ...options, expectedManifest: target.searchParams.get('manifest') })
+              assetManifestBytes(message.url, { ...options, expectedManifest: target.searchParams.get('manifest'), globalManifest: target.searchParams.get('globalManifest') })
                 .then(bytes => {
                   if (settled) return;
                   const buffer = bytes.slice().buffer;
@@ -2622,7 +2622,7 @@
     throwIfAborted(options.signal);
     const session = options.assetContext;
     if (session.released) throw abortError(options.signal);
-    if (typeof url !== 'string' || url !== options.expectedManifest)
+    if (typeof url !== 'string' || (url !== options.expectedManifest && url !== options.globalManifest))
       throw new Error('Asset manifest identity mismatch');
     const cached = session.manifestBuffers.get(url);
     if (cached) { session.metrics.manifestCacheHits++; return cached; }
