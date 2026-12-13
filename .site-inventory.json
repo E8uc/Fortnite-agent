@@ -92,7 +92,7 @@
     {
       "path": "cloudflare-worker/worker.js",
       "bytes": 159745,
-      "sha256": "54a4fe072a6c5a0bbd792c274f6ea6566a2f48c064fafd9dd060da3c6f956c1e"
+      "sha256": "ba30edf887c0e244a35a904f1a089efbe2e723192fc6024e10de0423b03e892d"
     },
     {
       "path": "cloudflare-worker/wrangler.jsonc",
@@ -102,7 +102,7 @@
     {
       "path": "config.js",
       "bytes": 1628,
-      "sha256": "b91230b4892849dc511fbdeb249ba71b875326cfcd00d898ed4e8834cd17c34e"
+      "sha256": "58a5a7c82f59343f360a2b87a9c65b3964108c7fa9194ef8afcf5ddc8c8e97f9"
     },
     {
       "path": "database/README.txt",
@@ -18097,7 +18097,7 @@
     {
       "path": "index.html",
       "bytes": 16184,
-      "sha256": "1657ada160c780bd037fd83288d65e6444bf0daef427f2bc7bdf32e161599469"
+      "sha256": "4d081ca8605327ca49bf05795d0ff235db90ff8457af794f56d654e02d50099e"
     },
     {
       "path": "novasparx-associations.js",
